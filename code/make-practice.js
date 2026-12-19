@@ -7,7 +7,10 @@ const T = require('../content.js'), nc = require('./neetcode-problems.json'), D 
 const ex = fs.readFileSync(path.join(__dirname, 'practice-extras.txt'), 'utf8').trim().split('\n')
   .map(l => { const [t, n, s, name, d, note] = l.split('|'); return {t, s, name, d, note}; });
 const ncBy = Object.fromEntries(nc.map(p => [p.link.replace(/\/$/, ''), p]));
-const PREM = new Set(['meeting-rooms', 'meeting-rooms-ii', 'alien-dictionary']);
+const PREM = new Set(['meeting-rooms', 'meeting-rooms-ii', 'alien-dictionary',
+  'logger-rate-limiter', 'design-tic-tac-toe', 'shortest-distance-from-all-buildings', 'minimum-knight-moves',
+  'number-of-islands-ii', 'number-of-distinct-islands', 'robot-room-cleaner', 'sparse-matrix-multiplication',
+  'dot-product-of-two-sparse-vectors', 'best-meeting-point', 'design-hit-counter']);
 const ord = {Easy: 0, Medium: 1, Hard: 2}, out = {};
 for (const t of T) {
   const seen = new Map();

@@ -1,5 +1,8 @@
 #include "common.h"
+#include <concepts>
+#include <numbers>
 #include <type_traits>
+#include <variant>
 //@ params Choosing parameter types
 //: Read-only input goes by `const&`, so nothing is copied, and the reference binds to temporaries too. Use a plain `&` only when the function is meant to change the caller's object, so the signature itself says “this is modified”.
 long long total(const std::vector<int>& v) {
@@ -14,7 +17,7 @@ std::vector<int> sorted(std::vector<int> v) {
 //: Small, cheap-to-copy types such as `int`, `double`, iterators, `std::string_view` and `std::span` go by value. A reference to them would add an indirection and save nothing.
 bool isComment(std::string_view line) { return line.starts_with("//"); }
 //@ end
-//@ params A class that owns a resource
+//@ rule 3|A class that owns a resource
 //: Rule of zero: if every member manages itself (a vector, a string, a `std::unique_ptr`), write no destructor, copy or move. The compiler-generated ones are correct. Rule of five: if you must write one of the five, think about all of them. This class owns a raw buffer, so it needs them.
 class Buffer {
     std::size_t n_ = 0;
@@ -80,6 +83,270 @@ void sink(std::unique_ptr<Widget> w) { /* w is destroyed here */ }
 void reseat(std::unique_ptr<Widget>& w) { w = std::make_unique<Widget>(9); }
 //: Return a `std::unique_ptr` from a factory. The caller can keep it as it is, or convert it to a `std::shared_ptr` implicitly, because the conversion takes an rvalue.
 std::unique_ptr<Widget> make(int id) { return std::make_unique<Gadget>(id); }
+//@ end
+//@ rule 1|RAII: tie a resource to a scope
+//: RAII (resource acquisition is initialization) means that an object acquires a resource in its constructor and releases it in its destructor. The destructor runs when the object leaves its scope, on every path: a normal exit, an early `return` or an exception. That is why `std::vector`, `std::unique_ptr` and `std::lock_guard` need no cleanup code at the call site. This class does the same for a flag.
+class ScopedFlag {
+public:
+    explicit ScopedFlag(bool& flag) : flag_(flag) { flag_ = true; }
+    ~ScopedFlag() { flag_ = false; }
+//: Deleting the copy operations keeps the type safe. A copy would run the destructor twice, and the first one would clear the flag too early.
+    ScopedFlag(const ScopedFlag&) = delete;
+    ScopedFlag& operator=(const ScopedFlag&) = delete;
+
+private:
+    bool& flag_;
+};
+//@ end
+//@ classes 1|A class protects its invariant
+//: An invariant is something that is true of every object between calls. Here it is “the balance is never negative”. The data is private, so only the member functions can change it, and each one checks before it acts. Callers can't break the invariant, because they have no way to write to the field.
+class Account {
+public:
+//: A constructor that can be called with one argument should be `explicit`, so that a `std::string` can't silently turn into an `Account`. The member initializer list after the colon constructs each member directly. Without it, a member is default-constructed first and then assigned. Members are always initialized in the order they are declared, whatever the order in the list.
+    explicit Account(std::string owner, long long cents = 0)
+        : owner_(std::move(owner)), cents_(cents) {}
+
+    void deposit(long long cents) {
+        if (cents > 0) cents_ += cents;
+    }
+    bool withdraw(long long cents) {
+        if (cents <= 0 || cents > cents_) return false;
+        cents_ -= cents;
+        return true;
+    }
+//: Queries are `const` member functions. A `const` function can't modify the members, and it is the only kind you may call on a `const Account&`. Mark every function that only reads.
+    long long balance() const { return cents_; }
+    const std::string& owner() const { return owner_; }
+
+private:
+    std::string owner_;
+    long long cents_;
+};
+//@ end
+//@ classes 3|Construction and destruction order
+//: Objects in a scope are destroyed in the reverse order of their construction, so an object may always rely on the ones created before it. This class records its life in a string, which makes the order visible.
+class Tracer {
+public:
+    Tracer(std::string& events, char name) : events_(events), name_(name) {
+        events_ += '+';
+        events_ += name_;
+    }
+    ~Tracer() {
+        events_ += '-';
+        events_ += name_;
+    }
+
+private:
+    std::string& events_;
+    char name_;
+};
+//@ end
+//@ classes 5|Controlling the special member functions
+//: The compiler writes the destructor and the copy and move operations for you when every member can be copied or moved. You can also say what you want. `= default` asks for the generated version, and `= delete` turns the operation into a compile error. A type that must have exactly one owner, such as a file handle, deletes copying and keeps moving.
+class Handle {
+public:
+    Handle() = default;
+    explicit Handle(int fd) : fd_(fd) {}
+    Handle(const Handle&) = delete;
+    Handle& operator=(const Handle&) = delete;
+//: A move must leave the source in a state where it no longer owns the resource. `std::exchange(x, v)` returns the old value of `x` and stores `v`, so it reads and resets in one step.
+    Handle(Handle&& o) noexcept : fd_(std::exchange(o.fd_, -1)) {}
+    Handle& operator=(Handle&& o) noexcept {
+        fd_ = std::exchange(o.fd_, -1);
+        return *this;
+    }
+    int fd() const { return fd_; }
+
+private:
+    int fd_ = -1;
+};
+//@ end
+static_assert(!std::is_copy_constructible_v<Handle> && std::is_nothrow_move_constructible_v<Handle>);
+//@ classes 6|Comparison and arithmetic operators
+//: C++20 can generate every comparison from one line. The defaulted `operator<=>` compares the members in declaration order, and also declares `==`. That makes `Point` usable as a key in `std::set` and `std::map`, and with `std::sort`, with no comparator.
+struct Point {
+    int x = 0;
+    int y = 0;
+    auto operator<=>(const Point&) const = default;
+//: Overload an operator only when its meaning is obvious, and keep the usual conventions. Write `+=` as a member that returns `*this`. Then write `+` as a free function on top of it, taking its left operand by value, so that a conversion can apply to either side.
+    Point& operator+=(const Point& o) {
+        x += o.x;
+        y += o.y;
+        return *this;
+    }
+};
+inline Point operator+(Point a, const Point& b) { return a += b; }
+//@ end
+//@ inherit 1|Base first, then members, then the derived body
+//: A derived object contains a complete base object, and it must be built first. If the base has no default constructor, name it in the derived constructor's initializer list. Then the members are built, in declaration order, and then the body runs. Destruction runs in exactly the reverse order. This is also why a virtual call inside a constructor can't reach the derived class (see Polymorphism).
+struct Part {
+    explicit Part(std::string& log) : log_(log) { log_ += 'P'; }
+    ~Part() { log_ += 'p'; }
+    std::string& log_;
+};
+struct Gear {
+    explicit Gear(std::string& log) : log_(log) { log_ += 'G'; }
+    ~Gear() { log_ += 'g'; }
+    std::string& log_;
+};
+struct Assembly : Part {
+    explicit Assembly(std::string& log) : Part(log), gear_(log) { log_ += 'A'; }
+    ~Assembly() { log_ += 'a'; }
+    Gear gear_;
+};
+//@ end
+//@ inherit 3|A derived name hides every base overload
+//: Name lookup stops at the first class that has a member with that name. So a function in the derived class hides all the base functions with the same name, whatever their parameters. A `using` declaration brings the base overloads back.
+struct Printer {
+    std::string print(int) const { return "int"; }
+};
+struct Hiding : Printer {
+    std::string print(const std::string&) const { return "string"; }
+};
+struct Fixed : Printer {
+    using Printer::print;
+    std::string print(const std::string&) const { return "string"; }
+};
+//@ end
+//@ poly 1|An interface and two implementations
+//: `virtual` in the base declares a function that derived classes may replace. `= 0` makes it pure: the base gives no body, so `Shape` is abstract and can't be instantiated. It only states what every shape must be able to do. The destructor is virtual so that deleting a derived object through a `Shape*` or a `std::unique_ptr<Shape>` runs the derived destructor too.
+class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual double area() const = 0;
+    virtual std::string name() const { return "shape"; }
+};
+//: A derived class writes `override`. The compiler then checks that some base function really has this signature. Without it, a typo or a missing `const` silently declares a new, unrelated function.
+class Rect : public Shape {
+public:
+    Rect(double w, double h) : w_(w), h_(h) {}
+    double area() const override { return w_ * h_; }
+    std::string name() const override { return "rect"; }
+
+private:
+    double w_, h_;
+};
+class Circle : public Shape {
+public:
+    explicit Circle(double r) : r_(r) {}
+    double area() const override { return std::numbers::pi * r_ * r_; }
+
+private:
+    double r_;
+};
+//@ end
+//@ poly 4|override and final
+//: `override` asks the compiler to check. `final` on a class forbids deriving from it, and `final` on a function forbids overriding it further. When the compiler can see a `final` type, it can skip the table lookup and call the function directly.
+class Animal {
+public:
+    virtual ~Animal() = default;
+    virtual std::string sound() const { return "..."; }
+};
+class Dog : public Animal {
+public:
+    std::string sound() const override { return "woof"; }
+//  std::string sound() override;       // error: nothing to override, as it isn't const
+};
+class Puppy final : public Dog {
+public:
+    std::string sound() const override { return "yip"; }
+};
+//@ end
+//@ poly 5|Virtual calls in constructors and destructors
+//: While a base constructor runs, the object is only a base: the derived part doesn't exist yet. So a virtual call in a constructor or destructor runs the version belonging to the class under construction, never a derived one. It is legal, but rarely what you want. Compute the value in the derived constructor, or add an `init()` function that the caller invokes after construction.
+class Greeter {
+public:
+    Greeter() : greeting_("hello from " + name()) {}
+    virtual ~Greeter() = default;
+    virtual std::string name() const { return "Greeter"; }
+    const std::string& greeting() const { return greeting_; }
+
+private:
+    std::string greeting_;
+};
+class Loud : public Greeter {
+public:
+    std::string name() const override { return "Loud"; }
+};
+//@ end
+//@ poly 8|Compile-time polymorphism with concepts
+//: A template accepts any type that supports the operations it uses. A concept names that requirement, so a mismatch produces one clear error instead of pages of template output. Nothing is virtual here. The compiler generates one version of the function for each type, so calls can be inlined and the objects carry no hidden pointer.
+template <typename T>
+concept HasArea = requires(const T& t) {
+    { t.area() } -> std::convertible_to<double>;
+};
+template <HasArea S>
+double twiceArea(const S& s) { return 2 * s.area(); }
+//: `Square` has no base class and no virtual functions. It satisfies the concept because it has a suitable `area()`.
+struct Square {
+    double side;
+    double area() const { return side * side; }
+};
+//@ end
+static_assert(HasArea<Square> && !HasArea<int>);
+//@ poly 9|std::variant: a run-time choice from a closed set
+//: When you know every type in advance, a `std::variant` holds exactly one of them, inline, with no heap allocation and no base class. `std::visit` calls the right overload for the type it currently holds. Adding a type means adding it to the variant, and the compiler then rejects every `visit` that can't handle it.
+struct Tri {
+    double base, height;
+    double area() const { return 0.5 * base * height; }
+};
+using AnyShape = std::variant<Square, Tri>;
+double areaOf(const AnyShape& s) {
+    return std::visit([](const auto& shape) { return shape.area(); }, s);
+}
+//@ end
+//@ design 1|Depend on an interface, not a concrete class
+//: `RateLimiter` needs the current time, but reading the system clock directly would make it impossible to test. So it depends on a small interface, `Clock`. Production code passes a real clock, and a test passes a fake one that it controls. The limiter doesn't own the clock, so it holds a reference, and the caller guarantees that the clock outlives it.
+class Clock {
+public:
+    virtual ~Clock() = default;
+    virtual long long nowMs() const = 0;
+};
+class RateLimiter {
+public:
+    RateLimiter(const Clock& clock, long long windowMs, std::size_t limit)
+        : clock_(clock), windowMs_(windowMs), limit_(limit) {}
+//: At most `limit` calls are allowed in any window. Timestamps that have left the window are dropped from the front of a deque, so each call is O(1) amortized. This is the structure behind Logger Rate Limiter and Design Hit Counter.
+    bool allow() {
+        const long long now = clock_.nowMs();
+        while (!hits_.empty() && hits_.front() <= now - windowMs_) hits_.pop_front();
+        if (hits_.size() >= limit_) return false;
+        hits_.push_back(now);
+        return true;
+    }
+
+private:
+    const Clock& clock_;
+    long long windowMs_;
+    std::size_t limit_;
+    std::deque<long long> hits_;
+};
+//@ end
+//@ design 2|A fake clock for tests
+//: The fake is a few lines, and the test controls time exactly. No sleeping, and no flaky timing.
+class FakeClock : public Clock {
+public:
+    long long now = 0;
+    long long nowMs() const override { return now; }
+};
+//@ end
+//@ design 4|Implementing several interfaces
+//: C++ allows multiple inheritance. It is safe and common when the bases are pure interfaces with no data: each one says what the class can do, and the class implements all of them. Trouble starts when two bases share a common base that has data (the diamond). That needs `virtual` inheritance, and is best avoided.
+class Drawable {
+public:
+    virtual ~Drawable() = default;
+    virtual std::string draw() const = 0;
+};
+class Serializable {
+public:
+    virtual ~Serializable() = default;
+    virtual std::string save() const = 0;
+};
+class Icon : public Drawable, public Serializable {
+public:
+    std::string draw() const override { return "icon"; }
+    std::string save() const override { return "icon.png"; }
+};
 //@ end
 int main() {
     { std::vector<int> v{2, 1}; appendOne(v); assert(total(v) == 4 && sorted(v)[0] == 1 && isComment("// x")); }
@@ -338,5 +605,133 @@ counter();
 int second = counter();                 // 2
 //@ end
     assert(!r && limit == 4 && owner() == 7 && second == 2 && !data);
+    }
+    {
+//@ rule 2|The destructor runs on every path
+bool busy = false;
+try {
+    ScopedFlag guard(busy);             // busy is true in here
+    throw 42;                           // leave the scope early
+} catch (int) {
+}                                       // guard's destructor has already run
+//@ end
+    assert(!busy);
+    }
+    {
+//@ classes 2|Using it
+//: Callers use only the public interface. A refused withdrawal leaves the balance unchanged. A `const` reference can call `const` functions only.
+Account a("ann", 500);
+bool ok = a.withdraw(200);              // true: 300 left
+bool refused = !a.withdraw(1000);       // true: balance unchanged
+// a.cents_ = -5;                       // error: cents_ is private
+const Account& view = a;
+long long left = view.balance();        // fine: balance() is const
+// view.deposit(1);                     // error: deposit() isn't const
+//@ end
+    assert(ok && refused && left == 300 && view.owner() == "ann");
+    }
+    {
+//@ classes 4|Lifetimes in a scope
+//: The second object is destroyed first. Read the string as “+a created, +b created, then -b, then -a”.
+std::string events;
+{
+    Tracer a(events, 'a');
+    Tracer b(events, 'b');
+}
+//@ end
+    assert(events == "+a+b-b-a");
+    Handle h(7), g = std::move(h);
+    assert(h.fd() == -1 && g.fd() == 7);
+    }
+    {
+//@ classes 7|Points as keys
+std::set<Point> seen{{1, 2}, {0, 5}};
+bool has = seen.contains({1, 2});       // uses the generated comparison
+Point moved = Point{1, 2} + Point{3, 4};                 // {4, 6}
+bool ordered = Point{1, 9} < Point{2, 0};                // compares x first
+//@ end
+    assert(has && moved == (Point{4, 6}) && ordered && seen.begin()->x == 0);
+    }
+    {
+//@ inherit 2|The order in a trace
+//: Read it as “Part, Gear, Assembly” while building and “Assembly, Gear, Part” while destroying, in lowercase.
+std::string events;
+{
+    Assembly a(events);
+}
+//@ end
+    assert(events == "PGAagp");
+    }
+    {
+//@ inherit 4|Reaching a hidden function
+Hiding h;
+Fixed f;
+// h.print(1);                          // error: Printer::print(int) is hidden
+std::string a = h.Printer::print(1);    // "int": name the base explicitly
+std::string b = f.print(1);             // "int": brought back by using
+std::string c = f.print(std::string("x"));               // "string"
+//@ end
+    assert(a == "int" && b == "int" && c == "string");
+    }
+    {
+//@ poly 2|Dispatch through a base pointer or reference
+//: The caller sees only `Shape`. Each call to `area()` runs the function of the object's real type, chosen at run time. Adding a triangle later needs no change in this loop. The container holds pointers, because the elements have different sizes. Calling `name()` on the circle runs the base version, since `Circle` doesn't override it.
+std::vector<std::unique_ptr<Shape>> shapes;
+shapes.push_back(std::make_unique<Rect>(2, 3));
+shapes.push_back(std::make_unique<Circle>(1));
+double sum = 0;
+for (const auto& s : shapes) sum += s->area();
+std::string first = shapes[0]->name();  // "rect"
+std::string second = shapes[1]->name(); // "shape"
+//@ end
+    assert(std::abs(sum - (6 + std::numbers::pi)) < 1e-9 && first == "rect" && second == "shape");
+    }
+    {
+//@ poly 3|What virtual costs
+//: A class with a virtual function gets a hidden pointer in every object, the vptr. It points to a table of function addresses that the compiler builds once for each class, the vtable. A virtual call loads the vptr, loads the function address from the table and jumps to it. That is two dependent memory reads and an indirect jump, and the compiler can rarely inline through it. One call costs little, but it adds up in a hot loop. Each object also grows by one pointer.
+struct Plain { int x; void f() {} };
+struct Virt { int x; virtual void f() {} };
+static_assert(sizeof(Virt) > sizeof(Plain));
+static_assert(std::is_polymorphic_v<Virt> && !std::is_polymorphic_v<Plain>);
+static_assert(std::is_abstract_v<Shape>);
+//@ end
+    }
+    {
+//@ poly 6|Slicing
+//: Virtual dispatch needs a pointer or a reference. Copying a derived object into a base object by value keeps only the base part, which is called slicing. The copy is a plain `Animal`, and it stays one. Pass polymorphic objects by reference, store them by pointer, and consider deleting the copy operations in a polymorphic base.
+Dog rex;
+Animal copy = rex;                      // sliced: only the Animal part is kept
+const Animal& ref = rex;                // no copy: still the Dog
+std::string a = copy.sound();           // "..."
+std::string b = ref.sound();            // "woof"
+//@ end
+    assert(a == "..." && b == "woof");
+    }
+    {
+//@ poly 7|Checked downcasts
+//: `dynamic_cast` asks at run time whether an object really has a given derived type. On a pointer it gives `nullptr` if not. On a reference it throws `std::bad_cast`. It needs a polymorphic base. A cast that you must check often means the base interface lacks a virtual function, so consider adding one.
+std::unique_ptr<Animal> pet = std::make_unique<Dog>();
+const Dog* dog = dynamic_cast<const Dog*>(pet.get());    // it is a Dog: not null
+const Puppy* puppy = dynamic_cast<const Puppy*>(pet.get());   // not a Puppy: null
+//@ end
+    assert(dog && !puppy);
+    Loud l;
+    assert(l.greeting() == "hello from Greeter" && l.name() == "Loud");
+    assert(twiceArea(Square{3}) == 18 && areaOf(Tri{3, 4}) == 6 && areaOf(Square{2}) == 4);
+    Icon icon; const Drawable& dr = icon; const Serializable& se = icon;
+    assert(dr.draw() == "icon" && se.save() == "icon.png" && Puppy().sound() == "yip");
+    }
+    {
+//@ design 3|Testing against the fake
+//: Time is now a plain value. After a second, the earlier calls have left the window.
+FakeClock fake;
+RateLimiter limiter(fake, 1000, 2);
+bool a = limiter.allow();               // true
+bool b = limiter.allow();               // true
+bool c = limiter.allow();               // false: two calls are in the window
+fake.now = 1000;                        // the first two have expired
+bool d = limiter.allow();               // true
+//@ end
+    assert(a && b && !c && d);
     }
 }

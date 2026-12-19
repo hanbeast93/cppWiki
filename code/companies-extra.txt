@@ -1,0 +1,2 @@
+find-median-from-data-stream|Wayve|reported in a candidate's Wayve backend interview write-up (frontend101.com/blog/wayve-backend-interview-experience)
+design-hit-counter|Wayve|reported in the same Wayve write-up, as a rate-limiter exercise

@@ -28,6 +28,15 @@
    "prem": false
   },
   {
+   "slug": "logger-rate-limiter",
+   "name": "Logger Rate Limiter",
+   "note": "map from message to the last time it was allowed",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
    "slug": "concatenation-of-array",
    "name": "Concatenation of Array",
    "note": "",
@@ -277,6 +286,87 @@
    "d": "Medium",
    "nc150": true,
    "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "design-tic-tac-toe",
+   "name": "Design Tic-Tac-Toe",
+   "note": "keep a running count per row, column and diagonal",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "minimum-area-rectangle",
+   "name": "Minimum Area Rectangle",
+   "note": "store points in a set, try every diagonal pair",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "divide-array-in-sets-of-k-consecutive-numbers",
+   "name": "Divide Array in Sets of K Consecutive Numbers",
+   "note": "count values, start a run at the smallest left",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-gap",
+   "name": "Maximum Gap",
+   "note": "bucket the values so that the answer spans two buckets",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "majority-element-ii",
+   "name": "Majority Element II",
+   "note": "Boyer-Moore with two candidates",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-frogs-croaking",
+   "name": "Minimum Number of Frogs Croaking",
+   "note": "count how many frogs are at each letter",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "subrectangle-queries",
+   "name": "Subrectangle Queries",
+   "note": "record updates, answer by scanning them newest first",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "dot-product-of-two-sparse-vectors",
+   "name": "Dot Product of Two Sparse Vectors",
+   "note": "store only the non-zero entries",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "find-duplicate-file-in-system",
+   "name": "Find Duplicate File in System",
+   "note": "group paths by file content",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
    "prem": false
   },
   {
@@ -669,6 +759,15 @@
    "prem": false
   },
   {
+   "slug": "string-compression",
+   "name": "String Compression",
+   "note": "reader and writer indices, rewrite in place",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
    "slug": "remove-duplicates-from-sorted-array-ii",
    "name": "Remove Duplicates From Sorted Array II",
    "note": "",
@@ -797,6 +896,24 @@
    "prem": false
   },
   {
+   "slug": "basic-calculator-ii",
+   "name": "Basic Calculator II",
+   "note": "stack of terms, apply * and / at once",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "flatten-nested-list-iterator",
+   "name": "Flatten Nested List Iterator",
+   "note": "stack of iterators, or flatten lazily",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
    "slug": "removing-stars-from-a-string",
    "name": "Removing Stars From a String",
    "note": "",
@@ -883,6 +1000,15 @@
    "note": "settle a bar on pop",
    "d": "Hard",
    "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-visible-people-in-a-queue",
+   "name": "Number of Visible People in a Queue",
+   "note": "monotonic stack scanned from the right",
+   "d": "Hard",
+   "nc150": false,
    "b75": false,
    "prem": false
   },
@@ -1002,6 +1128,24 @@
    "note": "upper_bound, one step back",
    "d": "Medium",
    "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "random-pick-with-weight",
+   "name": "Random Pick with Weight",
+   "note": "prefix sums, then lower_bound on a random number",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "snapshot-array",
+   "name": "Snapshot Array",
+   "note": "per index, a sorted list of (snapshot id, value)",
+   "d": "Medium",
+   "nc150": false,
    "b75": false,
    "prem": false
   },
@@ -1224,6 +1368,15 @@
    "prem": false
   },
   {
+   "slug": "design-hit-counter",
+   "name": "Design Hit Counter",
+   "note": "a queue of timestamps, drop those older than 300 s",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
    "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
    "name": "Number of Sub Arrays of Size K and Avg Greater than or Equal to Threshold",
    "note": "",
@@ -1299,6 +1452,15 @@
    "slug": "sliding-window-median",
    "name": "Sliding Window Median",
    "note": "two multisets kept balanced",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-number-of-visible-points",
+   "name": "Maximum Number of Visible Points",
+   "note": "sort by angle, slide a window of the field of view",
    "d": "Hard",
    "nc150": false,
    "b75": false,
@@ -2258,6 +2420,15 @@
    "prem": false
   },
   {
+   "slug": "minimum-number-of-refueling-stops",
+   "name": "Minimum Number of Refueling Stops",
+   "note": "pass stations, then buy the largest tank seen when stuck",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
    "slug": "minimize-deviation-in-array",
    "name": "Minimize Deviation in Array",
    "note": "",
@@ -2440,6 +2611,15 @@
    "prem": false
   },
   {
+   "slug": "robot-room-cleaner",
+   "name": "Robot Room Cleaner",
+   "note": "DFS from the robot's view, with a way to step back",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
    "slug": "n-queens-ii",
    "name": "N Queens II",
    "note": "",
@@ -2546,6 +2726,33 @@
    "note": "topological order",
    "d": "Medium",
    "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-knight-moves",
+   "name": "Minimum Knight Moves",
+   "note": "BFS over the eight knight moves, use symmetry to bound the board",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "number-of-distinct-islands",
+   "name": "Number of Distinct Islands",
+   "note": "record each shape relative to its first cell",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "minesweeper",
+   "name": "Minesweeper",
+   "note": "flood fill that stops at cells next to a mine",
+   "d": "Medium",
+   "nc150": false,
    "b75": false,
    "prem": false
   },
@@ -2793,6 +3000,33 @@
    "prem": false
   },
   {
+   "slug": "shortest-distance-from-all-buildings",
+   "name": "Shortest Distance from All Buildings",
+   "note": "BFS from every building, add up the distances",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "number-of-islands-ii",
+   "name": "Number of Islands II",
+   "note": "union-find, adding one land cell at a time",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+   "name": "Shortest Path in a Grid with Obstacles Elimination",
+   "note": "BFS where the state is cell plus removals left",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
    "slug": "largest-color-value-in-a-directed-graph",
    "name": "Largest Color Value in a Directed Graph",
    "note": "",
@@ -2891,6 +3125,15 @@
    "d": "Medium",
    "nc150": true,
    "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "maximum-earnings-from-taxi",
+   "name": "Maximum Earnings From Taxi",
+   "note": "dp over positions, or sort rides by end",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
    "prem": false
   },
   {
@@ -4157,6 +4400,33 @@
    "prem": false
   },
   {
+   "slug": "angle-between-hands-of-a-clock",
+   "name": "Angle Between Hands of a Clock",
+   "note": "compute both angles in degrees, take the smaller gap",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sparse-matrix-multiplication",
+   "name": "Sparse Matrix Multiplication",
+   "note": "skip zero entries in the outer loops",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "game-of-life",
+   "name": "Game of Life",
+   "note": "encode old and new state in one int to update in place",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
    "slug": "spiral-matrix-ii",
    "name": "Spiral Matrix II",
    "note": "",
@@ -4200,6 +4470,15 @@
    "nc150": false,
    "b75": false,
    "prem": false
+  },
+  {
+   "slug": "best-meeting-point",
+   "name": "Best Meeting Point",
+   "note": "the median minimizes Manhattan distance, per axis",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": true
   },
   {
    "slug": "max-points-on-a-line",

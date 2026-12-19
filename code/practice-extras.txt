@@ -42,3 +42,34 @@ heap|1046|last-stone-weight|Last Stone Weight|Easy|max-heap, smash the two large
 heap|347|top-k-frequent-elements|Top K Frequent Elements|Medium|count, then a size-k min-heap
 heap|767|reorganize-string|Reorganize String|Medium|always place the most frequent letter that differs from the last
 heap|502|ipo|IPO|Hard|sort by capital, max-heap of affordable profits
+arrays-hashing|-|logger-rate-limiter|Logger Rate Limiter|Easy|map from message to the last time it was allowed
+arrays-hashing|-|design-tic-tac-toe|Design Tic-Tac-Toe|Medium|keep a running count per row, column and diagonal
+arrays-hashing|-|minimum-area-rectangle|Minimum Area Rectangle|Medium|store points in a set, try every diagonal pair
+arrays-hashing|-|divide-array-in-sets-of-k-consecutive-numbers|Divide Array in Sets of K Consecutive Numbers|Medium|count values, start a run at the smallest left
+arrays-hashing|-|maximum-gap|Maximum Gap|Medium|bucket the values so that the answer spans two buckets
+arrays-hashing|-|majority-element-ii|Majority Element II|Medium|Boyer-Moore with two candidates
+arrays-hashing|-|minimum-number-of-frogs-croaking|Minimum Number of Frogs Croaking|Medium|count how many frogs are at each letter
+arrays-hashing|-|subrectangle-queries|Subrectangle Queries|Medium|record updates, answer by scanning them newest first
+arrays-hashing|-|dot-product-of-two-sparse-vectors|Dot Product of Two Sparse Vectors|Medium|store only the non-zero entries
+arrays-hashing|-|find-duplicate-file-in-system|Find Duplicate File in System|Medium|group paths by file content
+heap|-|minimum-number-of-refueling-stops|Minimum Number of Refueling Stops|Hard|pass stations, then buy the largest tank seen when stuck
+binary-search|-|random-pick-with-weight|Random Pick with Weight|Medium|prefix sums, then lower_bound on a random number
+binary-search|-|snapshot-array|Snapshot Array|Medium|per index, a sorted list of (snapshot id, value)
+graphs|-|shortest-distance-from-all-buildings|Shortest Distance from All Buildings|Hard|BFS from every building, add up the distances
+graphs|-|minimum-knight-moves|Minimum Knight Moves|Medium|BFS over the eight knight moves, use symmetry to bound the board
+graphs|-|number-of-islands-ii|Number of Islands II|Hard|union-find, adding one land cell at a time
+graphs|-|number-of-distinct-islands|Number of Distinct Islands|Medium|record each shape relative to its first cell
+graphs|-|minesweeper|Minesweeper|Medium|flood fill that stops at cells next to a mine
+graphs|-|shortest-path-in-a-grid-with-obstacles-elimination|Shortest Path in a Grid with Obstacles Elimination|Hard|BFS where the state is cell plus removals left
+stack|-|number-of-visible-people-in-a-queue|Number of Visible People in a Queue|Hard|monotonic stack scanned from the right
+stack|-|basic-calculator-ii|Basic Calculator II|Medium|stack of terms, apply * and / at once
+stack|-|flatten-nested-list-iterator|Flatten Nested List Iterator|Medium|stack of iterators, or flatten lazily
+backtracking|-|robot-room-cleaner|Robot Room Cleaner|Hard|DFS from the robot's view, with a way to step back
+dp-1d|-|maximum-earnings-from-taxi|Maximum Earnings From Taxi|Medium|dp over positions, or sort rides by end
+two-pointers|-|string-compression|String Compression|Medium|reader and writer indices, rewrite in place
+sliding-window|-|maximum-number-of-visible-points|Maximum Number of Visible Points|Hard|sort by angle, slide a window of the field of view
+sliding-window|-|design-hit-counter|Design Hit Counter|Medium|a queue of timestamps, drop those older than 300 s
+math-geometry|-|angle-between-hands-of-a-clock|Angle Between Hands of a Clock|Medium|compute both angles in degrees, take the smaller gap
+math-geometry|-|sparse-matrix-multiplication|Sparse Matrix Multiplication|Medium|skip zero entries in the outer loops
+math-geometry|-|best-meeting-point|Best Meeting Point|Hard|the median minimizes Manhattan distance, per axis
+math-geometry|-|game-of-life|Game of Life|Medium|encode old and new state in one int to update in place
