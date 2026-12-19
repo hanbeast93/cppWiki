@@ -63,13 +63,18 @@ rows: [
 ['std::string(len, c)', 'Creates `len` copies of `c`.', '', 'O(len)'],
 ['s.size(), s.empty()', 'Length (same as `s.length()`), and whether it is empty.', '`std::size_t`, `bool`', 'O(1)'],
 ['s[pos]', 'Character `pos`, with no bounds check.', '`char&`', 'O(1)'],
+['s.at(pos)', 'Character `pos`. Throws `std::out_of_range` if `pos >= s.size()`.', '`char&`', 'O(1)'],
+['s.front(), s.back()', 'The first and last characters. The string must not be empty.', '`char&`', 'O(1)'],
 ['s.push_back(c), s.pop_back()', 'Appends, or removes, one character at the end. That makes a string a natural stack of characters.', 'nothing', 'amortized O(1)'],
 ['s += t', 'Appends `t`, a `char` or a C string.', '`std::string&`', 'O(m)'],
 ['s.substr(pos, len)', 'A new string of up to `len` characters starting at `pos`. Throws if `pos > s.size()`.', '`std::string` (a copy)', 'O(len)'],
 ['s.find(t), s.find(c, pos)', 'The first index where `t` (or `c`) starts, searching from `pos` (default 0).', 'index, or `std::string::npos`', 'O(n·m) worst'],
 ['s.rfind(t)', 'The last index where `t` starts.', 'index, or `std::string::npos`', 'O(n·m) worst'],
+['s.find_first_of(t), s.find_first_not_of(t)', 'The first index holding any character of `t`, or the first holding none of them.', 'index, or `std::string::npos`', 'O(n·m) worst'],
 ['s.starts_with(t), s.ends_with(t)', 'C++20 prefix and suffix tests.', '`bool`', 'O(m)'],
 ['s.insert(pos, t), s.erase(pos, len)', 'Inserts `t` at `pos`, or removes `len` characters from `pos`, shifting the tail.', '`std::string&`', 'O(n)'],
+['s.replace(pos, len, t)', 'Replaces `len` characters from `pos` with `t`, which may have a different length.', '`std::string&`', 'O(n + m)'],
+['s.reserve(len), s.clear()', 'Sets aside capacity before many appends, or removes all characters.', 'nothing', 'O(n)'],
 ['s == t, s < t', 'Equality, and lexicographic order.', '`bool`', 'O(n)'],
 ['std::to_string(42)', 'Formats a number as text.', '`std::string`', 'O(digits)'],
 ['std::stoi(t)', 'Parses a leading integer. Throws `std::invalid_argument` if there is none, and `std::out_of_range` on overflow. `std::stoll` gives `long long`.', '`int`', 'O(n)'],
@@ -373,8 +378,8 @@ rows: [
 // Which tables each page shows, and after which code block (a title fragment).
 const place = {
   'cpp-basics': [['iterators', 'Iterator categories'], ['unique_ptr', 'std::unique_ptr'], ['shared_ptr', 'std::shared_ptr and'], ['weak_ptr', 'std::shared_ptr and']],
-  'arrays-hashing': [['vector', 'std::vector'], ['unordered_map', 'std::unordered_map'], ['unordered_set', 'std::unordered_set']],
-  'two-pointers': [['string', 'Views'], ['string_view', 'Views'], ['sorting', 'Sort, deduplicate'], ['cctype', 'Character tests']],
+  'arrays-hashing': [['vector', 'std::vector'], ['string', 'std::string'], ['unordered_map', 'std::unordered_map'], ['unordered_set', 'std::unordered_set']],
+  'two-pointers': [['string_view', 'Views'], ['sorting', 'Sort, deduplicate'], ['cctype', 'Character tests']],
   'stack': [['stack', 'std::stack is'], ['sstream', 'Tokenizing']],
   'binary-search': [['bsearch', 'std::lower_bound and']],
   'sliding-window': [['deque', 'std::deque'], ['array', 'Window counters']],
@@ -393,7 +398,7 @@ const place = {
 };
 // Tables a page relies on but that another page introduces.
 const also = {
-  'two-pointers': ['vector'], 'stack': ['vector', 'string'], 'binary-search': ['set', 'map'],
+  'two-pointers': ['vector', 'string'], 'stack': ['vector', 'string'], 'binary-search': ['set', 'map'],
   'sliding-window': ['unordered_map', 'string_view'], 'linked-list': ['unique_ptr'], 'trees': ['vector'],
   'tries': ['array', 'unordered_map', 'unique_ptr', 'string_view'], 'heap': ['vector'], 'backtracking': ['vector'],
   'graphs': ['queue', 'vector'], 'dp-1d': ['vector', 'unordered_map'], 'intervals': ['map', 'priority_queue'],

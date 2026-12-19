@@ -31,6 +31,10 @@ int main() {
   }
   {  // strings
     std::string s = "hello";
+    assert(s.at(1) == 'e' && s.front() == 'h' && s.back() == 'o');
+    assert(s.find_first_of("ol") == 2 && s.find_first_not_of("he") == 2);
+    { std::string r = s; r.replace(1, 3, "ipp"); assert(r == "hippo"); r.reserve(64); assert(r.capacity() >= 64); r.clear(); assert(r.empty()); }
+    { bool threw = false; try { (void)s.at(5); } catch (const std::out_of_range&) { threw = true; } assert(threw); }
     assert(s.find("lo") == 3 && s.find('z') == std::string::npos && s.rfind('l') == 3);
     assert(s.substr(1, 2) == "el" && s.substr(5).empty());
     bool threw = false; try { (void)s.substr(6); } catch (const std::out_of_range&) { threw = true; } assert(threw);

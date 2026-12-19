@@ -112,6 +112,35 @@ std::erase_if(b, [](int x) { return x > 5; });   // b is {3}
     (void)first; assert(a.size() == 3 && grid[1].size() == 4 && v.size() == 1 && b.size() == 1);
     }
     {
+//@ syntax std::string
+//: A string is a contiguous, growable array of `char`, so most of what you know about `std::vector` applies. Build one from a literal, from a count and a character, or character by character.
+std::string s = "level up";
+std::string dashes(3, '-');             // "---": parentheses mean count, then char
+s += '!';                               // amortized O(1): "level up!"
+//: `substr` takes a start and a length, not an end, and returns a copy. `find` returns an index, or `std::string::npos` if there is no match, so compare against that and not against -1 or 0.
+std::string word = s.substr(0, 5);      // "level"
+std::size_t space = s.find(' ');        // 5
+bool missing = s.find("down") == std::string::npos;
+//: Characters are small integers. `c - 'a'` turns a lowercase letter into an index from 0 to 25, which is the usual way to count letters. The `<cctype>` tests need an `unsigned char`.
+std::array<int, 26> letters{};
+std::string cleaned;
+for (char c : s)
+    if (std::isalpha(static_cast<unsigned char>(c))) {
+        cleaned += static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        ++letters[cleaned.back() - 'a'];
+    }                                   // cleaned is "levelup"
+//: The algorithms work on strings too. Sorting the letters gives a key shared by all anagrams of a word.
+std::string key = word;
+std::sort(key.begin(), key.end());      // "eellv"
+std::reverse(word.begin(), word.end()); // "level" reads the same
+//: `s = s + c` builds a new string each time, which makes a loop O(n²). `s += c` appends in place. Convert numbers with `std::to_string` and `std::stoi`.
+int total = std::stoi("40") + 2;
+std::string label = "id-" + std::to_string(total);   // "id-42"
+//@ end
+    assert(dashes == "---" && s == "level up!" && space == 5 && missing && cleaned == "levelup" && letters['l' - 'a'] == 2);
+    assert(key == "eellv" && word == "level" && label == "id-42");
+    }
+    {
 //@ syntax std::unordered_map
 //: A hash table with average O(1) lookup and O(n) worst case when keys collide. `operator[]` inserts a value-initialized element if the key is missing. That makes counting a one-liner, but it also means a read can grow the map, and it won't compile on a `const` map.
 std::unordered_map<std::string, int> freq;
