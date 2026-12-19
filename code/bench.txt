@@ -1,0 +1,18 @@
+advanced-graphs|a chain of 2,000 nodes, edges listed backward|4751.041|67.916
+arrays-hashing|20,000 numbers|63237.125|459.000
+backtracking|candidates 2, 3, 5, 7 and target 30|3849.083|3.417
+binary-search|1,000 piles of up to 1,000,000|628651.291|13.250
+bit-manipulation|1,000,001 numbers|48093.042|46.500
+dp-1d|coins 1, 2, 5 and amount 35|605646.375|0.209
+dp-2d|two strings of 14 letters with nothing in common|127583.042|0.875
+graphs|a 300 × 300 grid|59629.333|460.292
+greedy|30,000 jumps of length 1|245803.625|20.083
+heap|1,000,000 numbers, k = 10|19307.500|626.500
+intervals|2,000 intervals|594178.542|100.583
+linked-list|50,000 lookups, capacity 5,000|95901.500|1008.708
+math-geometry|n = 100,000,000|125848.667|0.000
+sliding-window|100,000 characters|263932.583|82.209
+stack|50,000 falling temperatures|397505.042|117.584
+trees|a one-sided tree of 10,000 nodes|379503.833|79.333
+tries|1,000 prefix checks, 50,000 words|111635.958|3.833
+two-pointers|500 numbers|9727.583|230.541

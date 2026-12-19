@@ -1,0 +1,4214 @@
+{
+ "arrays-hashing": [
+  {
+   "slug": "contains-duplicate",
+   "name": "Contains Duplicate",
+   "note": "insert and test in one call",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "valid-anagram",
+   "name": "Valid Anagram",
+   "note": "compare two counters",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "two-sum",
+   "name": "Two Sum",
+   "note": "the walkthrough above",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "concatenation-of-array",
+   "name": "Concatenation of Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "replace-elements-with-greatest-element-on-right-side",
+   "name": "Replace Elements With Greatest Element On Right Side",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "is-subsequence",
+   "name": "Is Subsequence",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "length-of-last-word",
+   "name": "Length of Last Word",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-common-prefix",
+   "name": "Longest Common Prefix",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "pascals-triangle",
+   "name": "Pascals Triangle",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-element",
+   "name": "Remove Element",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-email-addresses",
+   "name": "Unique Email Addresses",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "isomorphic-strings",
+   "name": "Isomorphic Strings",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "can-place-flowers",
+   "name": "Can Place Flowers",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "majority-element",
+   "name": "Majority Element",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "next-greater-element-i",
+   "name": "Next Greater Element I",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-pivot-index",
+   "name": "Find Pivot Index",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "range-sum-query-immutable",
+   "name": "Range Sum Query - Immutable",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-all-numbers-disappeared-in-an-array",
+   "name": "Find All Numbers Disappeared in an Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-number-of-balloons",
+   "name": "Maximum Number of Balloons",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "word-pattern",
+   "name": "Word Pattern",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-hashset",
+   "name": "Design HashSet",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-hashmap",
+   "name": "Design HashMap",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+   "name": "Find the Index of the First Occurrence in a String",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sign-of-the-product-of-an-array",
+   "name": "Sign of the Product of an Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-the-difference-of-two-arrays",
+   "name": "Find the Difference of Two Arrays",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-parking-system",
+   "name": "Design Parking System",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "group-anagrams",
+   "name": "Group Anagrams",
+   "note": "canonical keys",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "top-k-frequent-elements",
+   "name": "Top K Frequent Elements",
+   "note": "bucket sort by count",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "product-of-array-except-self",
+   "name": "Product of Array Except Self",
+   "note": "prefix and suffix products",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "subarray-sum-equals-k",
+   "name": "Subarray Sum Equals K",
+   "note": "prefix sums plus a map",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-consecutive-sequence",
+   "name": "Longest Consecutive Sequence",
+   "note": "start only where a run begins",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "sort-an-array",
+   "name": "Sort an Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "valid-sudoku",
+   "name": "Valid Sudoku",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "encode-and-decode-strings",
+   "name": "Encode and Decode Strings",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "sort-colors",
+   "name": "Sort Colors",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "encode-and-decode-tinyurl",
+   "name": "Encode and Decode TinyURL",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "brick-wall",
+   "name": "Brick Wall",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "best-time-to-buy-and-sell-stock-ii",
+   "name": "Best Time to Buy and Sell Stock II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-length-3-palindromic-subsequences",
+   "name": "Unique Length 3 Palindromic Subsequences",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-swaps-to-make-the-string-balanced",
+   "name": "Minimum Number of Swaps to Make the String Balanced",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-pairs-of-interchangeable-rectangles",
+   "name": "Number of Pairs of Interchangeable Rectangles",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-product-of-the-length-of-two-palindromic-subsequences",
+   "name": "Maximum Product of the Length of Two Palindromic Subsequences",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "grid-game",
+   "name": "Grid Game",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-all-anagrams-in-a-string",
+   "name": "Find All Anagrams in a String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "wiggle-sort",
+   "name": "Wiggle Sort",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "largest-number",
+   "name": "Largest Number",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "continuous-subarray-sum",
+   "name": "Continuous Subarray Sum",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "push-dominoes",
+   "name": "Push Dominoes",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "repeated-dna-sequences",
+   "name": "Repeated DNA Sequences",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "insert-delete-getrandom-o1",
+   "name": "Insert Delete Get Random O(1)",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "check-if-a-string-contains-all-binary-codes-of-size-k",
+   "name": "Check if a String Contains all Binary Codes of Size K",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "range-sum-query-2d-immutable",
+   "name": "Range Sum Query 2D Immutable",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "non-decreasing-array",
+   "name": "Non Decreasing Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-zero-filled-subarrays",
+   "name": "Number of Zero-Filled Subarrays",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "optimal-partition-of-string",
+   "name": "Optimal Partition of String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-underground-system",
+   "name": "Design Underground System",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-penalty-for-a-shop",
+   "name": "Minimum Penalty for a Shop",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "first-missing-positive",
+   "name": "First Missing Positive",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "text-justification",
+   "name": "Text Justification",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "naming-a-company",
+   "name": "Naming a Company",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "two-pointers": [
+  {
+   "slug": "valid-palindrome",
+   "name": "Valid Palindrome",
+   "note": "skip non-alphanumerics",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "move-zeroes",
+   "name": "Move Zeroes",
+   "note": "slow writer, fast reader",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-duplicates-from-sorted-array",
+   "name": "Remove Duplicates From Sorted Array",
+   "note": "how std::unique works",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "squares-of-a-sorted-array",
+   "name": "Squares of a Sorted Array",
+   "note": "fill from the back with the larger end",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "valid-palindrome-ii",
+   "name": "Valid Palindrome II",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-difference-between-highest-and-lowest-of-k-scores",
+   "name": "Minimum Difference Between Highest and Lowest of K Scores",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-strings-alternately",
+   "name": "Merge Strings Alternately",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "reverse-string",
+   "name": "Reverse String",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-sorted-array",
+   "name": "Merge Sorted Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "two-sum-ii-input-array-is-sorted",
+   "name": "Two Sum II Input Array Is Sorted",
+   "note": "the basic squeeze",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "3sum",
+   "name": "3Sum",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "container-with-most-water",
+   "name": "Container With Most Water",
+   "note": "move the shorter wall",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "boats-to-save-people",
+   "name": "Boats to Save People",
+   "note": "pair the lightest with the heaviest",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sort-colors",
+   "name": "Sort Colors",
+   "note": "Dutch national flag: three pointers",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-duplicates-from-sorted-array-ii",
+   "name": "Remove Duplicates From Sorted Array II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "4sum",
+   "name": "4Sum",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-subsequences-that-satisfy-the-given-sum-condition",
+   "name": "Number of Subsequences That Satisfy the Given Sum Condition",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "rotate-array",
+   "name": "Rotate Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "array-with-elements-not-equal-to-average-of-neighbors",
+   "name": "Array With Elements Not Equal to Average of Neighbors",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "trapping-rain-water",
+   "name": "Trapping Rain Water",
+   "note": "track the max on both sides",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "stack": [
+  {
+   "slug": "valid-parentheses",
+   "name": "Valid Parentheses",
+   "note": "push the expected closer",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "baseball-game",
+   "name": "Baseball Game",
+   "note": "basic stack operations",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "implement-stack-using-queues",
+   "name": "Implement Stack Using Queues",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "min-stack",
+   "name": "Min Stack",
+   "note": "carry extra state",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "evaluate-reverse-polish-notation",
+   "name": "Evaluate Reverse Polish Notation",
+   "note": "operand order",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "daily-temperatures",
+   "name": "Daily Temperatures",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "decode-string",
+   "name": "Decode String",
+   "note": "a stack of partial strings",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "car-fleet",
+   "name": "Car Fleet",
+   "note": "sort, then stack",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "removing-stars-from-a-string",
+   "name": "Removing Stars From a String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "validate-stack-sequences",
+   "name": "Validate Stack Sequences",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "generate-parentheses",
+   "name": "Generate Parentheses",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "asteroid-collision",
+   "name": "Asteroid Collision",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "online-stock-span",
+   "name": "Online Stock Span",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "simplify-path",
+   "name": "Simplify Path",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-k-digits",
+   "name": "Remove K Digits",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-all-adjacent-duplicates-in-string-ii",
+   "name": "Remove All Adjacent Duplicates in String II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "132-pattern",
+   "name": "132 Pattern",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "largest-rectangle-in-histogram",
+   "name": "Largest Rectangle in Histogram",
+   "note": "settle a bar on pop",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-frequency-stack",
+   "name": "Maximum Frequency Stack",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "binary-search": [
+  {
+   "slug": "binary-search",
+   "name": "Binary Search",
+   "note": "exact match",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "search-insert-position",
+   "name": "Search Insert Position",
+   "note": "lower_bound by hand",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "guess-number-higher-or-lower",
+   "name": "Guess Number Higher or Lower",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "arranging-coins",
+   "name": "Arranging Coins",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "squares-of-a-sorted-array",
+   "name": "Squares of a Sorted Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "valid-perfect-square",
+   "name": "Valid Perfect Square",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sqrtx",
+   "name": "Sqrt(x)",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "search-a-2d-matrix",
+   "name": "Search a 2D Matrix",
+   "note": "flatten the index",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "koko-eating-bananas",
+   "name": "Koko Eating Bananas",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-minimum-in-rotated-sorted-array",
+   "name": "Find Minimum in Rotated Sorted Array",
+   "note": "compare with the right end",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "search-in-rotated-sorted-array",
+   "name": "Search in Rotated Sorted Array",
+   "note": "one half is sorted",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "time-based-key-value-store",
+   "name": "Time Based Key Value Store",
+   "note": "upper_bound, one step back",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "single-element-in-a-sorted-array",
+   "name": "Single Element in a Sorted Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "capacity-to-ship-packages-within-d-days",
+   "name": "Capacity to Ship Packages Within D Days",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-peak-element",
+   "name": "Find Peak Element",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "successful-pairs-of-spells-and-potions",
+   "name": "Successful Pairs of Spells and Potions",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimize-the-maximum-difference-of-pairs",
+   "name": "Minimize the Maximum Difference of Pairs",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "search-in-rotated-sorted-array-ii",
+   "name": "Search in Rotated Sorted Array II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-first-and-last-position-of-element-in-sorted-array",
+   "name": "Find First and Last Position of Element in Sorted Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-number-of-removable-characters",
+   "name": "Maximum Number of Removable Characters",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "populating-next-right-pointers-in-each-node",
+   "name": "Populating Next Right Pointers in Each Node",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "search-suggestions-system",
+   "name": "Search Suggestions System",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "median-of-two-sorted-arrays",
+   "name": "Median of Two Sorted Arrays",
+   "note": "search for the cut",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "split-array-largest-sum",
+   "name": "Split Array Largest Sum",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "sliding-window": [
+  {
+   "slug": "best-time-to-buy-and-sell-stock",
+   "name": "Best Time to Buy and Sell Stock",
+   "note": "track the lowest price",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "contains-duplicate-ii",
+   "name": "Contains Duplicate II",
+   "note": "a fixed-size set",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-average-subarray-i",
+   "name": "Maximum Average Subarray I",
+   "note": "fixed window: add one, drop one",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-substring-without-repeating-characters",
+   "name": "Longest Substring Without Repeating Characters",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "longest-repeating-character-replacement",
+   "name": "Longest Repeating Character Replacement",
+   "note": "a window with a budget",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "permutation-in-string",
+   "name": "Permutation in String",
+   "note": "fixed size, compare counters",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-size-subarray-sum",
+   "name": "Minimum Size Subarray Sum",
+   "note": "shortest valid window",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "max-consecutive-ones-iii",
+   "name": "Max Consecutive Ones III",
+   "note": "shrink while zeros exceed k",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "fruit-into-baskets",
+   "name": "Fruit into Basket",
+   "note": "at most two distinct values in the window",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "subarray-product-less-than-k",
+   "name": "Subarray Product Less Than K",
+   "note": "each right end adds right - left + 1 subarrays",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-all-anagrams-in-a-string",
+   "name": "Find All Anagrams in a String",
+   "note": "fixed window of 26 counts, compare arrays",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-number-of-nice-subarrays",
+   "name": "Count Number of Nice Subarrays",
+   "note": "at most k minus at most k - 1",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+   "name": "Number of Sub Arrays of Size K and Avg Greater than or Equal to Threshold",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "frequency-of-the-most-frequent-element",
+   "name": "Frequency of the Most Frequent Element",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+   "name": "Maximum Number of Vowels in a Substring of Given Length",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-flips-to-make-the-binary-string-alternating",
+   "name": "Minimum Number of Flips to Make the Binary String Alternating",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-k-closest-elements",
+   "name": "Find K Closest Elements",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-operations-to-reduce-x-to-zero",
+   "name": "Minimum Operations to Reduce X to Zero",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-window-substring",
+   "name": "Minimum Window Substring",
+   "note": "shortest window with counts",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "sliding-window-maximum",
+   "name": "Sliding Window Maximum",
+   "note": "monotonic deque",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sliding-window-median",
+   "name": "Sliding Window Median",
+   "note": "two multisets kept balanced",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "linked-list": [
+  {
+   "slug": "reverse-linked-list",
+   "name": "Reverse Linked List",
+   "note": "the order of pointer writes",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "merge-two-sorted-lists",
+   "name": "Merge Two Sorted Lists",
+   "note": "dummy head",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "linked-list-cycle",
+   "name": "Linked List Cycle",
+   "note": "fast and slow",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "palindrome-linked-list",
+   "name": "Palindrome Linked List",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-linked-list-elements",
+   "name": "Remove Linked List Elements",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-duplicates-from-sorted-list",
+   "name": "Remove Duplicates From Sorted List",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "middle-of-the-linked-list",
+   "name": "Middle of the Linked List",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "intersection-of-two-linked-lists",
+   "name": "Intersection of Two Linked Lists",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-nth-node-from-end-of-list",
+   "name": "Remove Nth Node From End of List",
+   "note": "keep a gap of n",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "reorder-list",
+   "name": "Reorder List",
+   "note": "middle, reverse, merge",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "copy-list-with-random-pointer",
+   "name": "Copy List With Random Pointer",
+   "note": "map old nodes to new",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "lru-cache",
+   "name": "LRU Cache",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-twin-sum-of-a-linked-list",
+   "name": "Maximum Twin Sum of a Linked List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "swapping-nodes-in-a-linked-list",
+   "name": "Swapping Nodes in a Linked List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-linked-list",
+   "name": "Design Linked List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-browser-history",
+   "name": "Design Browser History",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "add-two-numbers",
+   "name": "Add Two Numbers",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-the-duplicate-number",
+   "name": "Find the Duplicate Number",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "swap-nodes-in-pairs",
+   "name": "Swap Nodes in Pairs",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sort-list",
+   "name": "Sort List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "partition-list",
+   "name": "Partition List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "rotate-list",
+   "name": "Rotate List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "reverse-linked-list-ii",
+   "name": "Reverse Linked List II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-circular-queue",
+   "name": "Design Circular Queue",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "insertion-sort-list",
+   "name": "Insertion Sort List",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "split-linked-list-in-parts",
+   "name": "Split Linked List in Parts",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "reverse-nodes-in-k-group",
+   "name": "Reverse Nodes in K Group",
+   "note": "careful relinking",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "lfu-cache",
+   "name": "LFU Cache",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-k-sorted-lists",
+   "name": "Merge K Sorted Lists",
+   "note": "",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  }
+ ],
+ "trees": [
+  {
+   "slug": "invert-binary-tree",
+   "name": "Invert Binary Tree",
+   "note": "a first recursion",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "maximum-depth-of-binary-tree",
+   "name": "Maximum Depth of Binary Tree",
+   "note": "combine the children",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "diameter-of-binary-tree",
+   "name": "Diameter of Binary Tree",
+   "note": "the walkthrough above",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "balanced-binary-tree",
+   "name": "Balanced Binary Tree",
+   "note": "the same one-pass idea",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-inorder-traversal",
+   "name": "Binary Tree Inorder Traversal",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-preorder-traversal",
+   "name": "Binary Tree Preorder Traversal",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-postorder-traversal",
+   "name": "Binary Tree Postorder Traversal",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "same-tree",
+   "name": "Same Tree",
+   "note": "",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "subtree-of-another-tree",
+   "name": "Subtree of Another Tree",
+   "note": "",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "convert-sorted-array-to-binary-search-tree",
+   "name": "Convert Sorted Array to Binary Search Tree",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-two-binary-trees",
+   "name": "Merge Two Binary Trees",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "path-sum",
+   "name": "Path Sum",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "construct-string-from-binary-tree",
+   "name": "Construct String From Binary Tree",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-distance-between-bst-nodes",
+   "name": "Minimum Distance between BST Nodes",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "symmetric-tree",
+   "name": "Symmetric Tree",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+   "name": "Lowest Common Ancestor of a Binary Search Tree",
+   "note": "use the order",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-level-order-traversal",
+   "name": "Binary Tree Level Order Traversal",
+   "note": "BFS",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "validate-binary-search-tree",
+   "name": "Validate Binary Search Tree",
+   "note": "pass bounds down",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "kth-smallest-element-in-a-bst",
+   "name": "Kth Smallest Element in a BST",
+   "note": "iterative inorder",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "name": "Construct Binary Tree from Preorder and Inorder Traversal",
+   "note": "split index ranges",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "insert-into-a-binary-search-tree",
+   "name": "Insert into a Binary Search Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "delete-node-in-a-bst",
+   "name": "Delete Node in a BST",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-right-side-view",
+   "name": "Binary Tree Right Side View",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-time-to-collect-all-apples-in-a-tree",
+   "name": "Minimum Time to Collect All Apples in a Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-zigzag-level-order-traversal",
+   "name": "Binary Tree Zigzag Level Order Traversal",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "construct-quad-tree",
+   "name": "Construct Quad Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-duplicate-subtrees",
+   "name": "Find Duplicate Subtrees",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "check-completeness-of-a-binary-tree",
+   "name": "Check Completeness of a Binary Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "construct-binary-tree-from-inorder-and-postorder-traversal",
+   "name": "Construct Binary Tree from Inorder and Postorder Traversal",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-width-of-binary-tree",
+   "name": "Maximum Width of Binary Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "time-needed-to-inform-all-employees",
+   "name": "Time Needed to Inform All Employees",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-good-nodes-in-binary-tree",
+   "name": "Count Good Nodes in Binary Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-binary-search-trees",
+   "name": "Unique Binary Search Trees",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-binary-search-trees-ii",
+   "name": "Unique Binary Search Trees II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sum-root-to-leaf-numbers",
+   "name": "Sum Root to Leaf Numbers",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "house-robber-iii",
+   "name": "House Robber III",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "flip-equivalent-binary-trees",
+   "name": "Flip Equivalent Binary Trees",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "operations-on-tree",
+   "name": "Operations On Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "all-possible-full-binary-trees",
+   "name": "All Possible Full Binary Trees",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-bottom-left-tree-value",
+   "name": "Find Bottom Left Tree Value",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "trim-a-binary-search-tree",
+   "name": "Trim a Binary Search Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-search-tree-iterator",
+   "name": "Binary Search Tree Iterator",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "convert-bst-to-greater-tree",
+   "name": "Convert BST to Greater Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "binary-tree-maximum-path-sum",
+   "name": "Binary Tree Maximum Path Sum",
+   "note": "return one, track another",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "serialize-and-deserialize-binary-tree",
+   "name": "Serialize and Deserialize Binary Tree",
+   "note": "",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  }
+ ],
+ "tries": [
+  {
+   "slug": "longest-common-prefix",
+   "name": "Longest Common Prefix",
+   "note": "solve it directly, then with a trie",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "implement-trie-prefix-tree",
+   "name": "Implement Trie Prefix Tree",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "design-add-and-search-words-data-structure",
+   "name": "Design Add and Search Words Data Structure",
+   "note": "wildcard DFS",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "replace-words",
+   "name": "Replace Words",
+   "note": "stop at the first word found",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-word-in-dictionary",
+   "name": "Longest Word in Dictionary",
+   "note": "DFS only through nodes that end a word",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "map-sum-pairs",
+   "name": "Map Sum Pairs",
+   "note": "store a running sum in each node",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "search-suggestions-system",
+   "name": "Search Suggestions System",
+   "note": "walk the trie one character at a time, or sort and lower_bound",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "implement-magic-dictionary",
+   "name": "Implement Magic Dictionary",
+   "note": "DFS with one allowed mismatch",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-xor-of-two-numbers-in-an-array",
+   "name": "Maximum XOR of Two Numbers in an Array",
+   "note": "a binary trie over bits, greedy from the top bit",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "extra-characters-in-a-string",
+   "name": "Extra Characters in a String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "word-search-ii",
+   "name": "Word Search II",
+   "note": "a trie and a grid together",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "stream-of-characters",
+   "name": "Stream of Characters",
+   "note": "insert reversed words, match the stream backward",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "palindrome-pairs",
+   "name": "Palindrome Pairs",
+   "note": "reversed-word trie plus palindrome checks on the leftovers",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "heap": [
+  {
+   "slug": "kth-largest-element-in-a-stream",
+   "name": "Kth Largest Element in a Stream",
+   "note": "a heap of size k",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "last-stone-weight",
+   "name": "Last Stone Weight",
+   "note": "max-heap basics",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "k-closest-points-to-origin",
+   "name": "K Closest Points to Origin",
+   "note": "custom comparator",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "kth-largest-element-in-an-array",
+   "name": "Kth Largest Element in an Array",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "task-scheduler",
+   "name": "Task Scheduler",
+   "note": "heap plus cooldown queue",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "design-twitter",
+   "name": "Design Twitter",
+   "note": "merge k recent lists",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "top-k-frequent-elements",
+   "name": "Top K Frequent Elements",
+   "note": "count, then a size-k min-heap",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "reorganize-string",
+   "name": "Reorganize String",
+   "note": "always place the most frequent letter that differs from the last",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-subsequence-score",
+   "name": "Maximum Subsequence Score",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "single-threaded-cpu",
+   "name": "Single Threaded CPU",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "seat-reservation-manager",
+   "name": "Seat Reservation Manager",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "process-tasks-using-servers",
+   "name": "Process Tasks Using Servers",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-the-kth-largest-integer-in-the-array",
+   "name": "Find the Kth Largest Integer in the Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-happy-string",
+   "name": "Longest Happy String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "car-pooling",
+   "name": "Car Pooling",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-k-sorted-lists",
+   "name": "Merge K Sorted Lists",
+   "note": "one candidate per list",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "find-median-from-data-stream",
+   "name": "Find Median From Data Stream",
+   "note": "two heaps",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "ipo",
+   "name": "IPO",
+   "note": "sort by capital, max-heap of affordable profits",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimize-deviation-in-array",
+   "name": "Minimize Deviation in Array",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-performance-of-a-team",
+   "name": "Maximum Performance of a Team",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "backtracking": [
+  {
+   "slug": "binary-tree-paths",
+   "name": "Binary Tree Paths",
+   "note": "choose and undo on a tree",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "subsets",
+   "name": "Subsets",
+   "note": "the basic template",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "combination-sum",
+   "name": "Combination Sum",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "permutations",
+   "name": "Permutations",
+   "note": "swap in place",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "subsets-ii",
+   "name": "Subsets II",
+   "note": "skip duplicate siblings",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "combination-sum-ii",
+   "name": "Combination Sum II",
+   "note": "each number once, with duplicates",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "word-search",
+   "name": "Word Search",
+   "note": "mark and unmark",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "palindrome-partitioning",
+   "name": "Palindrome Partitioning",
+   "note": "choose the next cut",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "combinations",
+   "name": "Combinations",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "permutations-ii",
+   "name": "Permutations II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "restore-ip-addresses",
+   "name": "Restore IP Addresses",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "letter-combinations-of-a-phone-number",
+   "name": "Letter Combinations of a Phone Number",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "matchsticks-to-square",
+   "name": "Matchsticks to Square",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "splitting-a-string-into-descending-consecutive-values",
+   "name": "Splitting a String Into Descending Consecutive Values",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-unique-binary-string",
+   "name": "Find Unique Binary String",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+   "name": "Maximum Length of a Concatenated String With Unique Characters",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "partition-to-k-equal-sum-subsets",
+   "name": "Partition to K Equal Sum Subsets",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "n-queens",
+   "name": "N Queens",
+   "note": "constraint masks",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "n-queens-ii",
+   "name": "N Queens II",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "graphs": [
+  {
+   "slug": "flood-fill",
+   "name": "Flood Fill",
+   "note": "DFS on a grid",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-if-path-exists-in-graph",
+   "name": "Find if Path Exists in Graph",
+   "note": "adjacency list basics",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "island-perimeter",
+   "name": "Island Perimeter",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "verifying-an-alien-dictionary",
+   "name": "Verifying an Alien Dictionary",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-islands",
+   "name": "Number of Islands",
+   "note": "count and sink",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "max-area-of-island",
+   "name": "Max Area of Island",
+   "note": "DFS that returns a size",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "clone-graph",
+   "name": "Clone Graph",
+   "note": "map old nodes to new",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "rotting-oranges",
+   "name": "Rotting Oranges",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "pacific-atlantic-water-flow",
+   "name": "Pacific Atlantic Water Flow",
+   "note": "search from the edges",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "course-schedule",
+   "name": "Course Schedule",
+   "note": "cycle detection",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "course-schedule-ii",
+   "name": "Course Schedule II",
+   "note": "topological order",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-sub-islands",
+   "name": "Count Sub Islands",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "surrounded-regions",
+   "name": "Surrounded Regions",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+   "name": "Reorder Routes to Make All Paths Lead to the City Zero",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "walls-and-gates",
+   "name": "Walls and Gates",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": true
+  },
+  {
+   "slug": "snakes-and-ladders",
+   "name": "Snakes and Ladders",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "open-the-lock",
+   "name": "Open the Lock",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-eventual-safe-states",
+   "name": "Find Eventual Safe States",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "course-schedule-iv",
+   "name": "Course Schedule IV",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "check-if-move-is-legal",
+   "name": "Check if Move Is Legal",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "shortest-bridge",
+   "name": "Shortest Bridge",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "shortest-path-in-binary-matrix",
+   "name": "Shortest Path in Binary Matrix",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "redundant-connection",
+   "name": "Redundant Connection",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-connected-components-in-an-undirected-graph",
+   "name": "Number of Connected Components in an Undirected Graph",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "graph-valid-tree",
+   "name": "Graph Valid Tree",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "accounts-merge",
+   "name": "Accounts Merge",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-closest-node-to-given-two-nodes",
+   "name": "Find Closest Node to Given Two Nodes",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "as-far-from-land-as-possible",
+   "name": "As Far from Land as Possible",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "shortest-path-with-alternating-colors",
+   "name": "Shortest Path with Alternating Colors",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-fuel-cost-to-report-to-the-capital",
+   "name": "Minimum Fuel Cost to Report to the Capital",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-score-of-a-path-between-two-cities",
+   "name": "Minimum Score of a Path Between Two Cities",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-closed-islands",
+   "name": "Number of Closed Islands",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-enclaves",
+   "name": "Number of Enclaves",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-vertices-to-reach-all-nodes",
+   "name": "Minimum Number of Vertices to Reach all Nodes",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "is-graph-bipartite",
+   "name": "Is Graph Bipartite?",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "evaluate-division",
+   "name": "Evaluate Division",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "detonate-the-maximum-bombs",
+   "name": "Detonate the Maximum Bombs",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "word-ladder",
+   "name": "Word Ladder",
+   "note": "BFS on implicit edges",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "largest-color-value-in-a-directed-graph",
+   "name": "Largest Color Value in a Directed Graph",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-days-to-eat-n-oranges",
+   "name": "Minimum Number of Days to Eat N Oranges",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "dp-1d": [
+  {
+   "slug": "climbing-stairs",
+   "name": "Climbing Stairs",
+   "note": "a first recurrence",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "min-cost-climbing-stairs",
+   "name": "Min Cost Climbing Stairs",
+   "note": "two rolling variables",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "n-th-tribonacci-number",
+   "name": "N-th Tribonacci Number",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "house-robber",
+   "name": "House Robber",
+   "note": "take or skip",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "coin-change",
+   "name": "Coin Change",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "decode-ways",
+   "name": "Decode Ways",
+   "note": "careful conditions",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "word-break",
+   "name": "Word Break",
+   "note": "reachable positions",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "maximum-product-subarray",
+   "name": "Maximum Product Subarray",
+   "note": "track min and max",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "longest-increasing-subsequence",
+   "name": "Longest Increasing Subsequence",
+   "note": "O(n²), then O(n log n)",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "house-robber-ii",
+   "name": "House Robber II",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "longest-palindromic-substring",
+   "name": "Longest Palindromic Substring",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "palindromic-substrings",
+   "name": "Palindromic Substrings",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "partition-equal-subset-sum",
+   "name": "Partition Equal Subset Sum",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "triangle",
+   "name": "Triangle",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "delete-and-earn",
+   "name": "Delete and Earn",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "paint-house",
+   "name": "Paint House",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "combination-sum-iv",
+   "name": "Combination Sum IV",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "perfect-squares",
+   "name": "Perfect Squares",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "check-if-there-is-a-valid-partition-for-the-array",
+   "name": "Check if There is a Valid Partition For the Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-subarray-min-product",
+   "name": "Maximum Subarray Min Product",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-cost-for-tickets",
+   "name": "Minimum Cost For Tickets",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "integer-break",
+   "name": "Integer Break",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-longest-increasing-subsequence",
+   "name": "Number of Longest Increasing Subsequence",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "uncrossed-lines",
+   "name": "Uncrossed Lines",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "solving-questions-with-brainpower",
+   "name": "Solving Questions With Brainpower",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-ways-to-build-good-strings",
+   "name": "Count Ways to Build Good Strings",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "new-21-game",
+   "name": "New 21 Game",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "best-team-with-no-conflicts",
+   "name": "Best Team with no Conflicts",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "stickers-to-spell-word",
+   "name": "Stickers to Spell Word",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "stone-game-iii",
+   "name": "Stone Game III",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "concatenated-words",
+   "name": "Concatenated Words",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximize-score-after-n-operations",
+   "name": "Maximize Score after N Operations",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-the-longest-valid-obstacle-course-at-each-position",
+   "name": "Find the Longest Valid Obstacle Course at Each Position",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-all-valid-pickup-and-delivery-options",
+   "name": "Count all Valid Pickup and Delivery Options",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "intervals": [
+  {
+   "slug": "summary-ranges",
+   "name": "Summary Ranges",
+   "note": "extend or start new",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "meeting-rooms",
+   "name": "Meeting Rooms",
+   "note": "sort and compare neighbors",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "insert-interval",
+   "name": "Insert Interval",
+   "note": "before, merge, after",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "merge-intervals",
+   "name": "Merge Intervals",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "non-overlapping-intervals",
+   "name": "Non Overlapping Intervals",
+   "note": "sort by end",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "meeting-rooms-ii",
+   "name": "Meeting Rooms II",
+   "note": "heap or sweep",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "interval-list-intersections",
+   "name": "Interval List Intersections",
+   "note": "two pointers, advance the one that ends first",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-covered-intervals",
+   "name": "Remove Covered Intervals",
+   "note": "sort by start ascending, end descending",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-number-of-arrows-to-burst-balloons",
+   "name": "Minimum Number of Arrows to Burst Balloons",
+   "note": "sort by end, shoot at each end",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "my-calendar-i",
+   "name": "My Calendar I",
+   "note": "std::map, check the neighbor from lower_bound",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "car-pooling",
+   "name": "Car Pooling",
+   "note": "difference array or a sweep over events",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-interval-to-include-each-query",
+   "name": "Minimum Interval to Include Each Query",
+   "note": "offline queries with a heap",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "data-stream-as-disjoint-intervals",
+   "name": "Data Stream as Disjoint Intervals",
+   "note": "std::map of starts, merge with both neighbors",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "greedy": [
+  {
+   "slug": "assign-cookies",
+   "name": "Assign Cookies",
+   "note": "sort both, match greedily",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "lemonade-change",
+   "name": "Lemonade Change",
+   "note": "spend large bills first",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-subarray",
+   "name": "Maximum Subarray",
+   "note": "Kadane",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "jump-game",
+   "name": "Jump Game",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "jump-game-ii",
+   "name": "Jump Game II",
+   "note": "levels of reach",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "gas-station",
+   "name": "Gas Station",
+   "note": "restart after a failure",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "hand-of-straights",
+   "name": "Hand of Straights",
+   "note": "sorted counter",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "partition-labels",
+   "name": "Partition Labels",
+   "note": "last occurrence",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-sum-circular-subarray",
+   "name": "Maximum Sum Circular Subarray",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-turbulent-subarray",
+   "name": "Longest Turbulent Subarray",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "jump-game-vii",
+   "name": "Jump Game VII",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimize-maximum-of-array",
+   "name": "Minimize Maximum of Array",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "dota2-senate",
+   "name": "Dota2 Senate",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-points-you-can-obtain-from-cards",
+   "name": "Maximum Points You Can Obtain From Cards",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "merge-triplets-to-form-target-triplet",
+   "name": "Merge Triplets to Form Target Triplet",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "valid-parenthesis-string",
+   "name": "Valid Parenthesis String",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "eliminate-maximum-number-of-monsters",
+   "name": "Eliminate Maximum Number of Monsters",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "two-city-scheduling",
+   "name": "Two City Scheduling",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-length-of-pair-chain",
+   "name": "Maximum Length of Pair Chain",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-deletions-to-make-character-frequencies-unique",
+   "name": "Minimum Deletions to Make Character Frequencies Unique",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "candy",
+   "name": "Candy",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "advanced-graphs": [
+  {
+   "slug": "network-delay-time",
+   "name": "Network Delay Time",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "redundant-connection",
+   "name": "Redundant Connection",
+   "note": "union-find",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "min-cost-to-connect-all-points",
+   "name": "Min Cost to Connect All Points",
+   "note": "Prim on a dense graph",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "path-with-minimum-effort",
+   "name": "Path with Minimum Effort",
+   "note": "Dijkstra with max",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "cheapest-flights-within-k-stops",
+   "name": "Cheapest Flights Within K Stops",
+   "note": "limited Bellman-Ford",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "path-with-maximum-probability",
+   "name": "Path with Maximum Probability",
+   "note": "Dijkstra with a max-heap of products",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-ways-to-arrive-at-destination",
+   "name": "Number of Ways to Arrive at Destination",
+   "note": "Dijkstra that also counts shortest paths, with long long",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "swim-in-rising-water",
+   "name": "Swim in Rising Water",
+   "note": "Dijkstra with max",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "reconstruct-itinerary",
+   "name": "Reconstruct Itinerary",
+   "note": "Eulerian path",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "alien-dictionary",
+   "name": "Alien Dictionary",
+   "note": "topological sort",
+   "d": "Hard",
+   "nc150": true,
+   "b75": true,
+   "prem": true
+  },
+  {
+   "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+   "name": "Minimum Cost to Make at Least One Valid Path in a Grid",
+   "note": "0-1 BFS with a std::deque",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "critical-connections-in-a-network",
+   "name": "Critical Connections in a Network",
+   "note": "Tarjan's bridges: discovery and low times",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-good-paths",
+   "name": "Number of Good Paths",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "remove-max-number-of-edges-to-keep-graph-fully-traversable",
+   "name": "Remove Max Number of Edges to Keep Graph Fully Traversable",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+   "name": "Find Critical and Pseudo Critical Edges in Minimum Spanning Tree",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "dp-2d": [
+  {
+   "slug": "pascals-triangle",
+   "name": "Pascals Triangle",
+   "note": "build each row from the last",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-paths",
+   "name": "Unique Paths",
+   "note": "grid counting",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "longest-common-subsequence",
+   "name": "Longest Common Subsequence",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "partition-equal-subset-sum",
+   "name": "Partition Equal Subset Sum",
+   "note": "0/1 knapsack",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "coin-change-ii",
+   "name": "Coin Change II",
+   "note": "unbounded knapsack",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "target-sum",
+   "name": "Target Sum",
+   "note": "reduce it to a subset sum",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "edit-distance",
+   "name": "Edit Distance",
+   "note": "three choices per cell",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+   "name": "Best Time to Buy and Sell Stock with Cooldown",
+   "note": "states as a machine",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "unique-paths-ii",
+   "name": "Unique Paths II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-palindromic-subsequence",
+   "name": "Longest Palindromic Subsequence",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "last-stone-weight-ii",
+   "name": "Last Stone Weight II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "interleaving-string",
+   "name": "Interleaving String",
+   "note": "",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "stone-game",
+   "name": "Stone Game",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-path-sum",
+   "name": "Minimum Path Sum",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximal-square",
+   "name": "Maximal Square",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "ones-and-zeroes",
+   "name": "Ones and Zeroes",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-alternating-subsequence-sum",
+   "name": "Maximum Alternating Subsequence Sum",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "stone-game-ii",
+   "name": "Stone Game II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "flip-string-to-monotone-increasing",
+   "name": "Flip String to Monotone Increasing",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "longest-increasing-path-in-a-matrix",
+   "name": "Longest Increasing Path in a Matrix",
+   "note": "memoized DFS",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "distinct-subsequences",
+   "name": "Distinct Subsequences",
+   "note": "",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-vowels-permutation",
+   "name": "Count Vowels Permutation",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "burst-balloons",
+   "name": "Burst Balloons",
+   "note": "",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-ways-to-rearrange-sticks-with-k-sticks-visible",
+   "name": "Number of Ways to Rearrange Sticks With K Sticks Visible",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "regular-expression-matching",
+   "name": "Regular Expression Matching",
+   "note": "",
+   "d": "Hard",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "maximum-value-of-k-coins-from-piles",
+   "name": "Maximum Value of K Coins from Piles",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-music-playlists",
+   "name": "Number of Music Playlists",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-ways-to-form-a-target-string-given-a-dictionary",
+   "name": "Number of Ways to Form a Target String Given a Dictionary",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "profitable-schemes",
+   "name": "Profitable Schemes",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-cost-to-cut-a-stick",
+   "name": "Minimum Cost to Cut a Stick",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "bit-manipulation": [
+  {
+   "slug": "single-number",
+   "name": "Single Number",
+   "note": "the walkthrough above",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-of-1-bits",
+   "name": "Number of 1 Bits",
+   "note": "clear the lowest set bit",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "counting-bits",
+   "name": "Counting Bits",
+   "note": "DP over bits",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "reverse-bits",
+   "name": "Reverse Bits",
+   "note": "shift out, shift in",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "missing-number",
+   "name": "Missing Number",
+   "note": "XOR with the indices",
+   "d": "Easy",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "hamming-distance",
+   "name": "Hamming Distance",
+   "note": "std::popcount(x ^ y)",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "power-of-two",
+   "name": "Power of Two",
+   "note": "n > 0 and n & (n - 1) is zero",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "number-complement",
+   "name": "Number Complement",
+   "note": "mask of bit_width ones, then xor",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "shuffle-the-array",
+   "name": "Shuffle the Array",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "add-to-array-form-of-integer",
+   "name": "Add to Array-Form of Integer",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "add-binary",
+   "name": "Add Binary",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "sum-of-two-integers",
+   "name": "Sum of Two Integers",
+   "note": "carry as AND",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "reverse-integer",
+   "name": "Reverse Integer",
+   "note": "detect overflow early",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "bitwise-and-of-numbers-range",
+   "name": "Bitwise AND of Numbers Range",
+   "note": "the common prefix of left and right",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "single-number-ii",
+   "name": "Single Number II",
+   "note": "count each bit mod 3",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "single-number-iii",
+   "name": "Single Number III",
+   "note": "split by the lowest set bit of the total xor",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "gray-code",
+   "name": "Gray Code",
+   "note": "i ^ (i >> 1)",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "total-hamming-distance",
+   "name": "Total Hamming Distance",
+   "note": "per bit: ones times zeros",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+   "name": "Minimum Flips to Make a OR b Equal to c",
+   "note": "decide bit by bit",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ],
+ "math-geometry": [
+  {
+   "slug": "plus-one",
+   "name": "Plus One",
+   "note": "carry handling",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "happy-number",
+   "name": "Happy Number",
+   "note": "cycle detection",
+   "d": "Easy",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "excel-sheet-column-title",
+   "name": "Excel Sheet Column Title",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "greatest-common-divisor-of-strings",
+   "name": "Greatest Common Divisor of Strings",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "count-odd-numbers-in-an-interval-range",
+   "name": "Count Odd Numbers in an Interval Range",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "matrix-diagonal-sum",
+   "name": "Matrix Diagonal Sum",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "palindrome-number",
+   "name": "Palindrome Number",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "ugly-number",
+   "name": "Ugly Number",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "shift-2d-grid",
+   "name": "Shift 2D Grid",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "roman-to-integer",
+   "name": "Roman to Integer",
+   "note": "",
+   "d": "Easy",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "rotate-image",
+   "name": "Rotate Image",
+   "note": "transpose and mirror",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "spiral-matrix",
+   "name": "Spiral Matrix",
+   "note": "walk, turn, shrink",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "set-matrix-zeroes",
+   "name": "Set Matrix Zeroes",
+   "note": "use the first row as flags",
+   "d": "Medium",
+   "nc150": true,
+   "b75": true,
+   "prem": false
+  },
+  {
+   "slug": "powx-n",
+   "name": "Pow(x, n)",
+   "note": "the walkthrough above",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "multiply-strings",
+   "name": "Multiply Strings",
+   "note": "digit by digit",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "detect-squares",
+   "name": "Detect Squares",
+   "note": "count points, fix a diagonal",
+   "d": "Medium",
+   "nc150": true,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "spiral-matrix-ii",
+   "name": "Spiral Matrix II",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "integer-to-roman",
+   "name": "Integer to Roman",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "robot-bounded-in-circle",
+   "name": "Robot Bounded in Circle",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "zigzag-conversion",
+   "name": "Zigzag Conversion",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "find-missing-observations",
+   "name": "Find Missing Observations",
+   "note": "",
+   "d": "Medium",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  },
+  {
+   "slug": "max-points-on-a-line",
+   "name": "Maximum Points on a Line",
+   "note": "",
+   "d": "Hard",
+   "nc150": false,
+   "b75": false,
+   "prem": false
+  }
+ ]
+}

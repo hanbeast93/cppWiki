@@ -1,0 +1,9 @@
+# Earlier drafts, kept locally
+.old/
+# Third-party data, downloaded when needed (see README)
+code/neetcode-problems.json
+# Local Claude settings
+.claude/settings.local.json
+# Build and test output
+*.dSYM/
+.DS_Store

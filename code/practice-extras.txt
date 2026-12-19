@@ -1,0 +1,44 @@
+tries|648|replace-words|Replace Words|Medium|shortest root wins: stop at the first end-of-word node
+tries|720|longest-word-in-dictionary|Longest Word in Dictionary|Medium|DFS only through nodes that end a word
+tries|677|map-sum-pairs|Map Sum Pairs|Medium|store a running sum in each node
+tries|1268|search-suggestions-system|Search Suggestions System|Medium|walk the trie one character at a time, or sort and lower_bound
+tries|676|implement-magic-dictionary|Implement Magic Dictionary|Medium|DFS with one allowed mismatch
+tries|421|maximum-xor-of-two-numbers-in-an-array|Maximum XOR of Two Numbers in an Array|Medium|a binary trie over bits, greedy from the top bit
+tries|1032|stream-of-characters|Stream of Characters|Hard|insert reversed words, match the stream backward
+tries|336|palindrome-pairs|Palindrome Pairs|Hard|reversed-word trie plus palindrome checks on the leftovers
+intervals|228|summary-ranges|Summary Ranges|Easy|one pass, close a range when the next value jumps
+intervals|986|interval-list-intersections|Interval List Intersections|Medium|two pointers, advance the one that ends first
+intervals|1288|remove-covered-intervals|Remove Covered Intervals|Medium|sort by start ascending, end descending
+intervals|452|minimum-number-of-arrows-to-burst-balloons|Minimum Number of Arrows to Burst Balloons|Medium|sort by end, shoot at each end
+intervals|729|my-calendar-i|My Calendar I|Medium|std::map, check the neighbor from lower_bound
+intervals|1094|car-pooling|Car Pooling|Medium|difference array or a sweep over events
+intervals|352|data-stream-as-disjoint-intervals|Data Stream as Disjoint Intervals|Hard|std::map of starts, merge with both neighbors
+bit-manipulation|461|hamming-distance|Hamming Distance|Easy|std::popcount(x ^ y)
+bit-manipulation|231|power-of-two|Power of Two|Easy|n > 0 and n & (n - 1) is zero
+bit-manipulation|476|number-complement|Number Complement|Easy|mask of bit_width ones, then xor
+bit-manipulation|201|bitwise-and-of-numbers-range|Bitwise AND of Numbers Range|Medium|the common prefix of left and right
+bit-manipulation|137|single-number-ii|Single Number II|Medium|count each bit mod 3
+bit-manipulation|260|single-number-iii|Single Number III|Medium|split by the lowest set bit of the total xor
+bit-manipulation|89|gray-code|Gray Code|Medium|i ^ (i >> 1)
+bit-manipulation|477|total-hamming-distance|Total Hamming Distance|Medium|per bit: ones times zeros
+bit-manipulation|1318|minimum-flips-to-make-a-or-b-equal-to-c|Minimum Flips to Make a OR b Equal to c|Medium|decide bit by bit
+advanced-graphs|1514|path-with-maximum-probability|Path with Maximum Probability|Medium|Dijkstra with a max-heap of products
+advanced-graphs|1976|number-of-ways-to-arrive-at-destination|Number of Ways to Arrive at Destination|Medium|Dijkstra that also counts shortest paths, with long long
+advanced-graphs|1368|minimum-cost-to-make-at-least-one-valid-path-in-a-grid|Minimum Cost to Make at Least One Valid Path in a Grid|Hard|0-1 BFS with a std::deque
+advanced-graphs|1192|critical-connections-in-a-network|Critical Connections in a Network|Hard|Tarjan's bridges: discovery and low times
+advanced-graphs|1631|path-with-minimum-effort|Path With Minimum Effort|Medium|Dijkstra where a path costs its largest step
+sliding-window|643|maximum-average-subarray-i|Maximum Average Subarray I|Easy|fixed window: add one, drop one
+sliding-window|1004|max-consecutive-ones-iii|Max Consecutive Ones III|Medium|shrink while zeros exceed k
+sliding-window|904|fruit-into-baskets|Fruit Into Baskets|Medium|at most two distinct values in the window
+sliding-window|713|subarray-product-less-than-k|Subarray Product Less Than K|Medium|each right end adds right - left + 1 subarrays
+sliding-window|438|find-all-anagrams-in-a-string|Find All Anagrams in a String|Medium|fixed window of 26 counts, compare arrays
+sliding-window|1248|count-number-of-nice-subarrays|Count Number of Nice Subarrays|Medium|at most k minus at most k - 1
+sliding-window|480|sliding-window-median|Sliding Window Median|Hard|two multisets kept balanced
+two-pointers|977|squares-of-a-sorted-array|Squares of a Sorted Array|Easy|fill from the back with the larger end
+two-pointers|283|move-zeroes|Move Zeroes|Easy|a write pointer for non-zeros
+two-pointers|881|boats-to-save-people|Boats to Save People|Medium|pair the lightest with the heaviest
+two-pointers|75|sort-colors|Sort Colors|Medium|Dutch national flag: three pointers
+heap|1046|last-stone-weight|Last Stone Weight|Easy|max-heap, smash the two largest
+heap|347|top-k-frequent-elements|Top K Frequent Elements|Medium|count, then a size-k min-heap
+heap|767|reorganize-string|Reorganize String|Medium|always place the most frequent letter that differs from the last
+heap|502|ipo|IPO|Hard|sort by capital, max-heap of affordable profits
