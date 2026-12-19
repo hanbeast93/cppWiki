@@ -1,13 +1,19 @@
 // Text for the two reference pages. `code` marks code; [text](url) links.
 const G='https://google.github.io/styleguide/cppguide.html#';
 module.exports.basics={
-sum:"The language mechanics every topic page relies on, grouped into five areas: containers and iterators, values and functions, memory and ownership, classes and inheritance, and polymorphism and design. Each group is one tab.",
+sum:"What a senior C++ engineer is expected to know: the language, the standard library, memory, classes, templates, concurrency, performance and the build. Each area is one tab. The data structures and algorithms have their own topic pages.",
 groups:[
-{id:"containers",title:"Containers and iterators",intro:"What the standard containers are good at, how iterators connect them to algorithms, and which operations make an iterator or reference dangle.",sections:["containers","iter","invalid"]},
-{id:"values",title:"Values and functions",intro:"How values move through a program: what a reference binds to, when a copy becomes a move, how to declare parameters, and how loops and lambdas capture.",sections:["values","params","lambdas"]},
-{id:"memory",title:"Memory and ownership",intro:"Who frees what. RAII and smart pointers make ownership visible in the type, and the rule of zero keeps most classes free of cleanup code.",sections:["smart","rule"]},
-{id:"classes",title:"Classes and inheritance",intro:"The object-oriented basics: classes that protect an invariant, the order in which objects are built and destroyed, operators, and how a derived class extends a base.",sections:["classes","inherit"]},
-{id:"poly",title:"Polymorphism and design",intro:"One interface, many implementations: virtual functions and what they cost, the pitfalls, the compile-time alternatives, and how to design with interfaces.",sections:["poly","design"]}
+{id:"types",title:"Types and basics",intro:"The type system and the rules of the language: conversions, initialization, constness, linkage, undefined behavior and the vocabulary types.",sections:["types","init","consts","linkage","ub","vocab"]},
+{id:"containers",title:"Containers and algorithms",intro:"The standard containers and iterators, what invalidates them, and the algorithms and ranges that work on them. The data structure topics show them in use.",sections:["containers","iter","invalid","algos","ranges"]},
+{id:"sorting",title:"Sorting",intro:"The classic sorting algorithms compared, implemented and matched to the standard library calls you would use instead.",sections:["sortcmp","sortquad","sortfast","sortlinear","sortlib"]},
+{id:"values",title:"Values, functions and errors",intro:"How values move through a program, how to declare parameters and callables, and how functions report failure.",sections:["values","params","lambdas","callables","exc"]},
+{id:"memory",title:"Memory and ownership",intro:"Who frees what, how objects are laid out, and how to control allocation.",sections:["smart","rule","layout","alloc"]},
+{id:"classes",title:"Classes and inheritance",intro:"Classes that protect an invariant, the order in which objects are built and destroyed, operators, and how a derived class extends a base.",sections:["classes","inherit"]},
+{id:"poly",title:"Polymorphism and patterns",intro:"One interface, many implementations, and the design patterns and principles built on it.",sections:["poly","design","patterns","solid"]},
+{id:"templates",title:"Templates and generics",intro:"Generic programming: templates, parameter packs, constraints and compile-time computation.",sections:["tmpl","variadic","constraints","meta"]},
+{id:"concurrency",title:"Concurrency",intro:"Threads, synchronization, the memory model, asynchronous results and coroutines.",sections:["threads","sync","atomics","async","coro"]},
+{id:"perf",title:"Performance and systems",intro:"Making code fast and predictable, and the parts of the library that talk to the outside world.",sections:["perf","chrono","io"]},
+{id:"build",title:"Build model and standards",intro:"How source becomes a program, and what each standard added.",sections:["build","std"]}
 ],
 sections:[
 {id:"containers",short:"Containers",title:"Choosing a container",intro:[
@@ -84,7 +90,7 @@ qa:[["What is a vtable, and how does a virtual call work?","The compiler builds 
 tips:[["Practice with checks on.","`clang++ -std=c++20 -Wall -Wextra -g -fsanitize=address,undefined main.cpp` reports out-of-bounds access, use after free and signed overflow at the line where they happen."],["Include what you use.","A file may compile because one header happens to include another. That isn't guaranteed and differs between compilers. The includes in this wiki name the header that officially provides each name."],["Why `std::` and no `using namespace std;`","It brings hundreds of names, such as `size`, `count` and `move`, into scope, where they can clash with yours. In a header it affects everyone who includes it."],["Use `'\\n'`, not `std::endl`.","`std::endl` also flushes the stream, which is slow in a loop."],["Write `override` on every overriding function.","It turns a silent mistake, such as a missing `const` or a different parameter type, into a compile error. Add `final` when a class or function must not be overridden."],["Give a polymorphic base a virtual destructor.","Or make it `protected` and non-virtual, if nobody should delete through the base. A public non-virtual destructor in a class with virtual functions is a trap."],["Pass polymorphic objects by reference or pointer.","Passing or storing them by value slices the object, and the derived part is lost."]]};
 
 module.exports.bp={
-sum:"How experienced teams write C++, using the Google C++ Style Guide as the reference. It covers what the guide asks for, why, and how much of it to show in an interview.",
+sum:"How experienced teams write, check and ship C++: style guides, the Core Guidelines, safety standards, commenting, testing and tooling, with what to show in an interview.",
 intro:["The [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) is one of the most widely read sets of C++ rules. It currently targets C++20. It is deliberately conservative: many of its rules trade some power for code that a large team can read, review and change safely. Other respected guides, such as the C++ Core Guidelines, disagree with it in places, most visibly on exceptions. The value is in the reasoning, not in treating any one guide as the law.",
 "In an interview, nobody expects you to match a guide exactly. What interviewers do notice is consistency, names that say what something is, `const` used correctly, ownership that is clear, and no avoidable undefined behavior. If the company uses Google style, it helps to say so and follow it. Elsewhere, follow the style of the code you are given, such as LeetCode's `camelCase` signatures."],
 diff:[["Indentation","4 spaces","2 spaces"],["Function names","`camelCase`, to match LeetCode","`PascalCase`; accessors in `snake_case`"],["Local variables","short, often one letter","`snake_case`, descriptive"],["Class data members","trailing underscore: `data_`","trailing underscore: `data_`"],["Integer sizes","`std::ssize` to stay signed","`int`, or `int64_t` when large"],["Exceptions","mentioned where the library throws","not used at Google"]],
@@ -128,3 +134,142 @@ interview:"Explain your integer choices. “`long long` here because the product
 ["Let tools do it.","`clang-format --style=Google -i file.cc` formats a file. `cpplint` checks many of the rules, and `clang-tidy` has `google-*` checks. Every snippet on this page was checked with `clang-format --style=Google`."]],
 interview:"Consistency is what counts: one brace style, one indent width, spaces around operators. Interviewers read your code on a shared screen as you type, so tidy formatting makes it easier for them to follow."}
 ]};
+
+// Extra tabs of the best-practices page. Sections have the same shape as bp.sections, plus
+// `src` (full links) instead of `links` (anchors into the Google guide).
+module.exports.bp.tabs=[
+{id:"core",title:"Core Guidelines",sum:"The C++ Core Guidelines, maintained by Bjarne Stroustrup and Herb Sutter among others, are the widest set of modern C++ rules. Senior engineers are expected to know the main ones and the reasons behind them.",sections:[
+{id:"cgoverview",title:"How the guidelines are organized",intro:[
+"Rules have ids made of a section prefix and a number, such as `R.11` or `C.21`. Each rule states a reason, examples and, often, how a tool could enforce it. They are broader than a style guide: they cover interfaces, resources, classes, errors, concurrency and performance. The guidelines come with the Guidelines Support Library (GSL), with types such as `gsl::not_null`, and safety *profiles* for type, bounds and lifetime errors. `clang-tidy` implements many of them in its `cppcoreguidelines-*` checks.",
+"They differ from Google style in places, most visibly on exceptions, which the Core Guidelines recommend. Follow the codebase you are in, and be able to explain either choice."],
+table:{head:["Prefix","Covers"],rows:[["`P`","philosophy"],["`I`, `F`","interfaces and functions"],["`C`","classes and hierarchies"],["`R`","resource management"],["`ES`","expressions and statements"],["`E`","error handling"],["`CP`","concurrency and parallelism"],["`T`","templates and generic programming"],["`Per`","performance"],["`SL`","the standard library"]]}},
+{id:"cgrules",title:"Rules worth knowing by heart",intro:["These come up in code review and in senior interviews. The point of each is the reason, so be ready to give it."],
+table:{head:["Rule","What it says","Why"],rows:[
+["`P.5`","Prefer compile-time checking to run-time checking","errors found by the compiler can't reach production"],
+["`I.4`","Make interfaces precisely and strongly typed","a `Meters` parameter can't be passed seconds"],
+["`I.11`","Never transfer ownership by a raw pointer or reference","the signature should say who deletes"],
+["`I.13`","Don't pass an array as a single pointer","pass `std::span`, which carries the size"],
+["`F.43`","Never return a pointer or reference to a local","it dangles"],
+["`C.2`","Use `class` if there is an invariant","private data protects it"],
+["`C.20`, `C.21`","Avoid defining the default operations; if you define one, define or delete all","a destructor alone silently breaks copying"],
+["`C.35`","A base destructor is public and virtual, or protected and non-virtual","deleting through a base pointer must be safe"],
+["`C.46`","Make single-argument constructors `explicit`","stops surprise conversions"],
+["`C.67`","A polymorphic class should suppress public copy and move","prevents slicing"],
+["`C.128`","A virtual function says exactly one of `virtual`, `override`, `final`","the intent is checked"],
+["`R.1`, `R.3`, `R.11`","Use RAII; a raw pointer doesn't own; avoid explicit `new` and `delete`","no leaks on any path"],
+["`ES.20`, `ES.23`","Always initialize; prefer `{}`","no indeterminate values or silent narrowing"],
+["`ES.46`, `ES.100`","Avoid lossy conversions; don't mix signed and unsigned","comparisons and loops go wrong"],
+["`E.6`, `E.16`","Use RAII against leaks; destructors, deallocation and `swap` must not fail","cleanup during unwinding can't throw"],
+["`CP.20`, `CP.21`","Lock with RAII; take several mutexes with `std::scoped_lock`","no forgotten unlock, no lock-order deadlock"],
+["`CP.22`, `CP.42`","Don't call unknown code under a lock; don't wait without a condition","avoids deadlock and lost or spurious wakeups"],
+["`CP.100`","Don't write lock-free code unless you must","it is very hard to get right and to test"],
+["`T.10`","Constrain template arguments with concepts","clear errors and clear intent"],
+["`Per.6`","Don't make performance claims without measurements","intuition about speed is often wrong"]]},
+src:[["C++ Core Guidelines","https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"],["Guidelines Support Library (Microsoft GSL)","https://github.com/microsoft/GSL"]]},
+{id:"cgcode",title:"The rules in code",intro:["The same function written two ways. The second follows the rules: the size travels with the data, nothing is owned by a raw pointer, and the types say what each value means."],
+interview:"When you take a shortcut in an interview, name it: “I'd wrap this `int` in a strong type in production.” It shows the judgement the guidelines are about."}
+]},
+{id:"tooling",title:"Testing and tooling",sum:"How senior engineers make sure C++ is correct: tests, sanitizers, debuggers, static analysis, continuous integration and review. Knowing the tools and what each can't find is part of the job.",sections:[
+{id:"tltest",title:"Testing",intro:[
+"Unit tests check one component quickly and in isolation, integration tests check that parts work together, and system or simulation tests check behavior end to end. Keep most tests at the unit level, since they are fast and point at the fault. GoogleTest and Catch2 are the common frameworks. Make code testable by passing dependencies in through interfaces, as in the rate limiter under Designing with classes.",
+"Test the edges: empty input, one element, the largest size, duplicates, overflow and failure paths. Comparing a fast solution with a brute-force one on random inputs finds bugs that hand-written cases miss. Fuzzing, for example with libFuzzer, feeds random and mutated bytes into a parser and works best with sanitizers on."],
+table:{head:["Kind","Finds","Cost"],rows:[["Unit","logic errors in one component","milliseconds"],["Integration","wrong assumptions between components","seconds"],["System and simulation","behavior under realistic scenarios","minutes to hours"],["Fuzz","crashes and undefined behavior on odd input","continuous"],["Performance benchmark","regressions in latency and throughput","needs a quiet machine"]]}},
+{id:"tlsan",title:"Sanitizers and debuggers",intro:[
+"Sanitizers instrument the program and report a bug at the moment it happens, with a stack trace. They only see code that runs, so they are as good as your tests. Run them in CI. In a debugger, learn breakpoints, watchpoints, backtraces and inspecting threads, and build with `-g` so that addresses map to lines. A core dump lets you inspect a crash after the fact."],
+table:{head:["Tool","Finds","Notes"],rows:[["`-fsanitize=address`","out of bounds, use after free, double free","roughly 2 times slower"],["`-fsanitize=undefined`","signed overflow, bad shifts, misalignment, null use","cheap, combine with ASan"],["`-fsanitize=thread`","data races, some deadlocks","much slower; can't be combined with ASan"],["`-fsanitize=memory`","reads of uninitialized memory","Clang on Linux; needs an instrumented standard library"],["Valgrind","memory errors and leaks without recompiling","very slow; Linux"],["`gdb`, `lldb`","stepping, breakpoints, watchpoints, core dumps","`bt`, `frame`, `p`, `watch`, `thread apply all bt`"],["`perf`, Instruments","where the time goes","profile optimized builds"]]}},
+{id:"tlstatic",title:"Static analysis and warnings",intro:[
+"Static analysis reads the code without running it, so it covers paths your tests miss, at the price of false positives. Start with the compiler: `-Wall -Wextra -Wpedantic`, plus `-Wshadow`, `-Wconversion` and `-Wnon-virtual-dtor` where the codebase can stand them, and `-Werror` in CI. Add `clang-tidy` for bug patterns and guideline checks, `clang-format` so that style is never a review topic, and include-what-you-use to keep headers honest. Safety-critical teams add a standards checker such as Parasoft (see its tab)."]},
+{id:"tlci",title:"Build, CI and review",intro:[
+"Continuous integration builds every change on the supported compilers and platforms, runs the tests, runs sanitizer and static analysis jobs, and reports coverage with `gcov` or `llvm-cov`. Coverage shows what was never run, not that what ran is correct. Pin dependency versions, using a package manager such as vcpkg or Conan or a vendored copy, so that a build can be reproduced later.",
+"Code review is where senior engineers have the most leverage. Review for correctness and design first; leave formatting to tools."],
+table:{head:["Review for","Questions to ask"],rows:[["Correctness","edge cases, error paths, overflow, off-by-one"],["Ownership and lifetime","who frees it, can a reference or view outlive its source"],["Concurrency","what protects each shared value, lock order, can it block"],["Interfaces","hard to misuse, `const` correct, strong types, breaking change or ABI change"],["Performance","allocation or copies in a hot path, complexity, is it measured"],["Tests","would the test fail without the change"],["Readability","names, function size, comments that say why"]]},
+interview:"For a “how would you debug this” question, give an order: reproduce, shrink the case, run sanitizers, bisect the history, then add the regression test."}
+]},
+{id:"parasoft",title:"Parasoft and safety standards",sum:"Parasoft C/C++test checks code against published coding standards, mostly MISRA, AUTOSAR and CERT. This tab covers what those standards ask for, and the design habits they push you toward.",sections:[
+{id:"psw",title:"What Parasoft C/C++test is",intro:[
+"C/C++test is a commercial tool that combines static analysis, unit testing, code coverage and code metrics. Its static analysis ships with a very large rule library, over 2,500 rules according to one reseller summary, which is grouped into test configurations: one per standard, plus bug-finding checks such as null dereference, division by zero and memory leaks. A team picks a configuration, runs it in the IDE or in CI, and sends the results to Parasoft's DTP dashboard for compliance reports.",
+"It matters most where software must be certified, such as automotive code under ISO 26262, which expects enforced coding guidelines. Parasoft doesn't invent the rules. It implements published standards, so learning what the standards ask for is learning what the tool checks. Which configuration a given company uses is something to ask the recruiter or read in the job description."],
+table:{head:["Standard","What it is","Notes"],rows:[
+["MISRA C++:2008 and MISRA C++:2023","A restricted subset of C++ for safe, portable, analyzable code. The 2023 edition targets C++17 and consolidates MISRA C++:2008 with AUTOSAR C++14.","Parasoft lists both. Common in automotive."],
+["AUTOSAR C++14","Guidelines for using C++14 in critical and safety-related systems, from the AUTOSAR Adaptive Platform. Traces to MISRA, HIC++, JSF, CERT and the C++ Core Guidelines.","Parasoft describes it as the standard that supports modern C++."],
+["SEI CERT C++","Security rules from the Software Engineering Institute: memory, containers, strings, concurrency, undefined behavior.","Rule ids look like `MEM51-CPP`."],
+["JSF AV C++","The Joint Strike Fighter coding standard (2005). Strict: no exceptions, no heap use after startup.","Older, but still used in defense and aerospace."],
+["High Integrity C++","A C++11-era standard that overlaps with the others.","Parasoft ships a configuration for it."],
+["CWE, OWASP, UL 2900","Catalogues of security weaknesses, rather than style standards.","Relevant for networked software."]]}},
+{id:"psrules",title:"What the rules look like",intro:[
+"The rules fall into a few families. The ids below are real ones from the published standards, chosen as examples. The exact wording, and whether a rule is required or advisory, is in the standard itself, so check it before quoting a rule."],
+table:{head:["Area","What is checked","Example rules"],rows:[
+["Resources and memory","No raw `new` and `delete`, no `malloc` and `free`, no leaks, no use after free. Some standards forbid any heap use after startup.","AUTOSAR A18-5-1, A18-5-2. MISRA C++:2008 18-4-1. JSF AV 206. CERT MEM50-CPP, MEM51-CPP"],
+["Class design","All five special members declared together. Virtual destructor in a polymorphic base. Exactly one of `virtual`, `override` or `final`. No redefining a non-virtual function. `explicit` single-argument constructors.","AUTOSAR A12-0-1, A12-4-1, A10-3-1, A10-2-1, A12-1-4. CERT OOP52-CPP, OOP54-CPP"],
+["Types and conversions","No C-style casts. No integer expression that can lose data. Scoped enums. Brace initialization.","AUTOSAR A5-2-2, A4-7-1, A7-2-3, A8-5-2"],
+["`const` and `constexpr`","Data that never changes is declared `const` or `constexpr`.","AUTOSAR A7-1-1, A7-1-2"],
+["Control flow","No `goto`. No dead code. No recursion, which safety standards ban because stack use can't be bounded.","AUTOSAR A6-6-1, M0-1-9, A7-5-2"],
+["Exceptions","JSF bans them. AUTOSAR allows them under conditions, and requires destructors, moves and `swap` not to throw.","JSF AV 208. AUTOSAR A15-5-1"],
+["Undefined behavior","Reading uninitialized data, indexing out of range, dereferencing null, dividing by zero. Much of this is found by data-flow analysis, not by pattern matching.","CERT EXP53-CPP, CTR50-CPP"],
+["Unused code","Unused parameters in an override, unused private functions.","AUTOSAR A0-1-5, A0-1-3"],
+["Comments","No commented-out code, and every declaration is documented. See the Commenting tab.","AUTOSAR A2-7-1, A2-7-2, A2-7-3"]]}},
+{id:"psstyles",title:"Design patterns and styles it enforces",intro:[
+"Taken together, the standards push toward a recognizable style: resources owned by objects, interfaces that say what they are, conversions written out, and control flow that a tool can analyze. None of it is exotic. Most of it is what this wiki already recommends, written down as rules."],
+points:[
+["RAII and smart pointers, not manual `new` and `delete`.","Ownership belongs to an object whose destructor frees the resource. This is the single biggest theme, and the cure for most memory rules. See Memory and ownership in the C++ reference."],
+["Rule of zero, or all five.","A class either declares none of the special members or all of them. Declaring just a destructor is flagged. See RAII and the rules of five."],
+["Interfaces with a virtual destructor and `override`.","Polymorphic bases have virtual destructors, derived classes write `override`, and nothing redefines a non-virtual function. See Polymorphism and design."],
+["Const-correctness.","`const` on everything that doesn't change, `constexpr` for compile-time values, and `const` member functions for queries."],
+["Narrow, explicit conversions.","`static_cast` instead of a C cast, braces instead of `=` initialization, scoped enums instead of plain ones, and fixed-width integers such as `std::int32_t` where size matters."],
+["Bounded, analyzable control flow.","No `goto`, no recursion and no heap use in real-time paths. Older standards such as MISRA C++:2008 (rule 6-6-5) also ask for one `return` at the end of a function, and newer ones relax that."],
+["Small functions.","Parasoft also reports code metrics, such as the HIS set: cyclomatic complexity, function length and call depth. A function that is too complex is flagged even when every rule passes."]],
+interview:"You will not be asked to run the tool. What carries over is the habit: owning objects instead of raw pointers, `override`, `const`, `static_cast`, brace initialization. If you write recursion in an interview at a safety-critical company, say you would use an explicit stack in production code."},
+{id:"psuse",title:"Working with the findings",intro:[
+"A violation is not always a bug, and a clean report is not a proof of correctness. Static analysis finds rule violations and some defect patterns. It cannot show that the algorithm is right or that the requirements are met."],
+points:[
+["Required, advisory, and deviations.","Standards mark each rule required or advisory. A required rule can still be broken, but only through a documented deviation that says why it is safe."],
+["Suppress with a reason.","Parasoft accepts a suppression comment placed on or before the offending line, and a justification belongs with it. The exact syntax differs between versions, so read the documentation for yours. A suppression without a reason is a smell in review."],
+["Fix the cause, not the warning.","If a rule fires on a raw pointer, the fix is usually an owning type, not a comment."],
+["Configure it once, for everyone.","The team's configuration is checked into the repository and run in CI, so every developer sees the same findings."]],
+src:[["Parasoft C/C++test test configurations (2026.1)","https://docs.parasoft.com/display/CPPTEST20261/Updates+in+2026.1"],["Parasoft on AUTOSAR C++14","https://www.parasoft.com/learning-center/iso-26262/autosar"],["Parasoft supported standards","https://www.parasoft.com/blog/parasoft-vs-perforce-qac-klocwork"],["AUTOSAR C++14 guidelines (PDF)","https://www.autosar.org/fileadmin/standards/R20-11/AP/AUTOSAR_RS_CPP14Guidelines.pdf"],["SEI CERT C++ rules","https://wiki.sei.cmu.edu/confluence/display/cplusplus"]]}
+]},
+{id:"comments",title:"Commenting",sum:"What to comment, how to document an interface, and what the Google guide, Doxygen and the safety standards say. The short version: comments explain why and what a caller may rely on, not what the code already says.",sections:[
+{id:"cmwhy",title:"What a comment is for",intro:[
+"The code already says what happens. A comment earns its place by saying what the code can't: why a choice was made, what is assumed, what a caller may rely on, and what is surprising. A comment that restates the code adds noise, and it goes stale the first time someone edits the code and forgets the comment."],
+table:{head:["Kind","It answers","Example"],rows:[
+["File header","What is in this file, and who owns it","`// Lane geometry helpers for the planner.`"],
+["Type","What it represents, its invariant, who owns what, whether it is thread-safe","`// Not thread-safe. Owns the buffer.`"],
+["Function or API","What it does, its inputs and units, preconditions, what it returns, how it fails, its cost","`@param p  Point in the map frame, meters.`"],
+["Implementation","Why a non-obvious line exists","`// Skip the first scan: the sensor reports 0 until it completes.`"],
+["Invariant","What is true at the top of a loop","`// Invariant: a[i] < target for all i < lo.`"],
+["TODO","A known gap, with an owner","`// TODO(ann): handle an empty scan.`"],
+["Warning","A consequence a caller wouldn't guess","`// Invalidates all iterators.`"]]}},
+{id:"cmapi",title:"Documenting an interface",intro:[
+"For an interface, the comment is the contract. Write it so that a caller never has to read the body. Describe units and coordinate frames, which a type such as `double` can't carry. State preconditions as something the caller must do, and say how failure is reported. Doxygen tags make this uniform, and tools turn them into reference pages.",
+"Put the comment on the declaration in the header, because that is where callers look. The definition in the `.cc` file needs comments only for implementation details."],
+table:{head:["Doxygen tag","Use it for"],rows:[
+["`@brief`","one sentence: what it does"],
+["`@param[in]`, `@param[out]`","each parameter, with its unit, and whether it is read or written"],
+["`@return`","what comes back, including the failure value"],
+["`@pre`, `@post`","what must hold before the call, and what holds after"],
+["`@throws`","an exception the function can throw, if the project uses them"],
+["`@note`, `@warning`","complexity, thread-safety, anything surprising"],
+["`@see`","related functions"]]}},
+{id:"cmwhy2",title:"Comments that carry weight",intro:[
+"In an interview, comment sparingly and with purpose. A one-line invariant above a loop, the complexity next to the signature and the assumption you made are worth more than a comment on every line, and they show that you can reason about correctness. Narrating each statement slows you down and tells the interviewer nothing."]},
+{id:"cmrules",title:"What the guides require",intro:[
+"The Google guide and the safety standards agree on the big ideas: document the interface, don't state the obvious, and never leave dead code in comments."],
+table:{head:["Source","Rule","In plain words"],rows:[
+["Google style","Comment style: `//` or `/* */`, and `//` is much more common","either works, but `//` is far more common, so use it"],
+["Google style","File, class and function comments","every class and every non-obvious function has a comment about use, not implementation"],
+["Google style","`TODO(name):`","say who will deal with it, so that the note isn't anonymous"],
+["Google style","Don't state the obvious","explain why, not what"],
+["AUTOSAR C++14 A2-7-1","`\\` shall not be the last character of a `//` comment","a trailing backslash joins the next line into the comment and can hide code"],
+["AUTOSAR C++14 A2-7-2","Sections of code shall not be commented out","delete it: version control remembers"],
+["AUTOSAR C++14 A2-7-3","Declarations of user-defined types, members and functions shall be preceded by documentation","document every public declaration"],
+["MISRA C++:2008 2-7-2, 2-7-3","Don't comment out sections of code","same reason as above"]]},
+points:[
+["Delete code, don't comment it out.","Commented-out code confuses readers, who wonder whether it matters, and it silently rots. Git has the old version."],
+["Name the unit and the frame.","In robotics code, a bare `double distance` could be meters, centimeters or pixels, in the map frame or the vehicle frame. Put the unit in the name or the comment."],
+["State ownership and lifetime.","“Borrowed, must outlive this object”, “takes ownership”, “not thread-safe”. These answer the questions that cause real bugs."],
+["Keep comments next to the code they describe.","A comment far from its code is the first to go wrong. Update both in the same change."],
+["Write complete sentences for APIs, and fragments for notes.","API comments are read in documentation. A short note on one line can be a fragment."]],
+src:[["Google C++ Style Guide: Comments","https://google.github.io/styleguide/cppguide.html#Comments"],["Doxygen manual: special commands","https://www.doxygen.nl/manual/commands.html"],["AUTOSAR C++14 guidelines (PDF)","https://www.autosar.org/fileadmin/standards/R20-11/AP/AUTOSAR_RS_CPP14Guidelines.pdf"]],
+interview:"Before you submit, add the invariant above the main loop, the complexity above the function, and any assumption you made about the input. Remove comments that only repeat a line."}
+]}
+];

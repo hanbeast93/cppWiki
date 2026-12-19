@@ -148,6 +148,144 @@ inline int64_t Widen(int x) { return int64_t{x}; }
 inline int Truncate(double d) { return static_cast<int>(d); }
 // int64_t bad{2.5};  // Doesn't compile: double to int64_t narrows.
 //@ end
+//@ psstyles Code written to pass the usual rules
+//: A small controller written the way MISRA C++, AUTOSAR C++14 and CERT ask for. The comments name the habit, not a rule number. Constants are `constexpr` and fixed-width. The enum is scoped, so its names can't leak or convert to `int`.
+namespace planning {
+
+constexpr std::int32_t kMaxWaypoints{64};
+
+enum class Mode : std::uint8_t { kIdle, kFollowing };
+
+//: An interface owns nothing and has a virtual destructor. All five special members are declared, here deleted, so nobody can slice it or copy it by accident.
+class Controller {
+ public:
+  Controller() = default;
+  virtual ~Controller() = default;
+  Controller(const Controller&) = delete;
+  Controller& operator=(const Controller&) = delete;
+  Controller(Controller&&) = delete;
+  Controller& operator=(Controller&&) = delete;
+
+  virtual double Command(double error) const = 0;
+};
+
+//: `explicit` stops a stray `double` from becoming a controller. `override` and `final` say exactly one thing about each function. Immutable data is `const`. Initialization uses braces, which reject narrowing.
+class ProportionalController final : public Controller {
+ public:
+  explicit ProportionalController(double gain) : gain_{gain} {}
+  double Command(double error) const override { return gain_ * error; }
+  Mode mode() const { return mode_; }
+
+ private:
+  const double gain_;
+  Mode mode_{Mode::kIdle};
+};
+
+//: Conversions are written out with `static_cast` and clamped first, so the result can't leave the range. No C-style casts, no `goto`, no recursion, and no heap allocation anywhere.
+inline std::int32_t ToWaypointIndex(double progress) {
+  const double last{static_cast<double>(kMaxWaypoints - 1)};
+  const double scaled{std::clamp(progress * last, 0.0, last)};
+  return static_cast<std::int32_t>(scaled);
+}
+
+}  // namespace planning
+//@ end
+//@ cmapi Documenting an interface
+//: A comment on a declaration is the contract. It names the units and the frame, which a type can't say, then the preconditions the caller must meet, and then what comes back. The tags are Doxygen's, which many safety-critical teams use because tools can turn them into reference pages.
+struct Point2 {
+  double x;
+  double y;
+};
+
+/// @brief Shortest distance from a point to a line segment.
+///
+/// @param p  Query point, in the map frame, in meters.
+/// @param a  First end of the segment, same frame and unit.
+/// @param b  Second end of the segment. May equal @p a, which makes the
+///           segment a single point.
+/// @return   Distance in meters, never negative.
+/// @note     O(1), no allocation, never throws.
+inline double DistanceToSegment(Point2 p, Point2 a, Point2 b) {
+  const double dx{b.x - a.x};
+  const double dy{b.y - a.y};
+  const double length_sq{dx * dx + dy * dy};
+//: Implementation comments explain why a line exists, not what it does. This one covers the case that would otherwise divide by zero.
+  // A zero-length segment has no direction, so project onto its only point.
+  const double t{length_sq == 0.0
+                     ? 0.0
+                     : std::clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / length_sq, 0.0, 1.0)};
+  return std::hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+}
+//@ end
+//@ cmwhy2 Comments that carry an invariant
+//: In interview code, the most useful comment states the invariant: the fact that is true at the top of every loop pass. It is the proof of correctness in one line, and it is what the interviewer wants to hear. Put the complexity and the one assumption you made next to the signature.
+// Returns the first index whose value is >= target, or size() if none is.
+// Assumes `sorted` is in non-decreasing order. O(log n), no allocation.
+inline std::size_t FirstAtLeast(const std::vector<int>& sorted, int target) {
+  std::size_t lo = 0;
+  std::size_t hi = sorted.size();
+  // Invariant: sorted[i] < target for all i < lo, and >= target for all i >= hi.
+  while (lo < hi) {
+    const std::size_t mid = lo + (hi - lo) / 2;  // not (lo + hi) / 2: can't overflow
+    if (sorted[mid] < target) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo;
+}
+//: Compare what a comment should not do. It repeats the code, and it will be wrong the day someone changes the code and not the comment.
+inline int Increment(int count) {
+  // Bad: add one to count.
+  return count + 1;
+}
+//@ end
+//@ cgcode Following the Core Guidelines
+//: The unsafe version passes a pointer and a count that can disagree, returns a sentinel that callers forget to check, and doesn't say what the `double` measures.
+// double nearest(const double* d, int n);            // -1 means "no data"
+//: The better version takes a `std::span`, so the size can't be wrong (I.13). It returns a `std::optional`, so the empty case can't be ignored by accident. A small type names the unit (I.4).
+struct Meters {
+  double value;
+};
+
+[[nodiscard]] std::optional<Meters> Nearest(std::span<const Meters> ranges) {
+  if (ranges.empty()) return std::nullopt;
+  const auto it = std::ranges::min_element(ranges, {}, &Meters::value);
+  return *it;
+}
+//@ end
+//@ tltest Checking a fast solution against a brute-force one
+//: The fast version is what you ship. The brute-force version is obviously correct and only the test uses it. Running both on many small random inputs, with a fixed seed so that a failure can be repeated, finds edge cases you wouldn't think to write down.
+int MaxSubarrayFast(const std::vector<int>& v) {
+  int best = v.at(0), here = v.at(0);
+  for (std::size_t i = 1; i < v.size(); ++i) {
+    here = std::max(v[i], here + v[i]);
+    best = std::max(best, here);
+  }
+  return best;
+}
+
+int MaxSubarraySlow(const std::vector<int>& v) {
+  int best = v.at(0);
+  for (std::size_t i = 0; i < v.size(); ++i) {
+    int sum = 0;
+    for (std::size_t j = i; j < v.size(); ++j) best = std::max(best, sum += v[j]);
+  }
+  return best;
+}
+
+bool AgreeOnRandomInputs(int trials) {
+  std::mt19937 gen(42);  // fixed seed: failures are reproducible
+  std::uniform_int_distribution<int> size(1, 8), value(-5, 5);
+  for (int t = 0; t < trials; ++t) {
+    std::vector<int> v(static_cast<std::size_t>(size(gen)));
+    for (int& x : v) x = value(gen);
+    if (MaxSubarrayFast(v) != MaxSubarraySlow(v)) return false;
+  }
+  return true;
+}
+//@ end
 int main() {
   inventory::Shelf shelf; assert(shelf.AddItem("pen") == inventory::Status::kOk && shelf.count() == 1); inventory::Delivery d{"acme", 3}; assert(d.item_count == 3);
   assert(Reserve(Seats(5)) == 5); static_assert(!std::is_convertible_v<int, Seats>);
@@ -199,5 +337,20 @@ std::sort(v.begin(), v.end(), [&](int a, int b) { return a < b; });
 std::ranges::sort(v, std::greater<>());
 //@ end
     assert(tasks[0]() == 20 && v[0] == 3);
+  }
+  {
+    planning::ProportionalController c{2.0};
+    assert(c.Command(1.5) == 3.0 && c.mode() == planning::Mode::kIdle);
+    assert(planning::ToWaypointIndex(0.5) == 31 && planning::ToWaypointIndex(9.0) == 63 && planning::ToWaypointIndex(-1.0) == 0);
+    static_assert(!std::is_copy_constructible_v<planning::Controller>);
+    assert(std::abs(DistanceToSegment({0, 1}, {0, 0}, {2, 0}) - 1.0) < 1e-12);
+    assert(std::abs(DistanceToSegment({5, 0}, {0, 0}, {2, 0}) - 3.0) < 1e-12);
+    assert(std::abs(DistanceToSegment({3, 4}, {0, 0}, {0, 0}) - 5.0) < 1e-12);
+    assert(FirstAtLeast({1, 3, 3, 7}, 3) == 1 && FirstAtLeast({1, 3}, 9) == 2 && FirstAtLeast({}, 1) == 0 && Increment(1) == 2);
+  }
+  {
+    const std::vector<Meters> r{{3.0}, {1.5}, {2.0}};
+    assert(Nearest(r)->value == 1.5 && !Nearest({}));
+    assert(AgreeOnRandomInputs(2000));
   }
 }
