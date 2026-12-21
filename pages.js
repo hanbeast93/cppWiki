@@ -13,7 +13,8 @@ groups:[
 {id:"templates",title:"Templates and generics",intro:"Generic programming: templates, parameter packs, constraints and compile-time computation.",sections:["tmpl","variadic","constraints","meta"]},
 {id:"concurrency",title:"Concurrency",intro:"Threads, synchronization, the memory model, asynchronous results and coroutines.",sections:["threads","sync","atomics","async","coro"]},
 {id:"perf",title:"Performance and systems",intro:"Making code fast and predictable, and the parts of the library that talk to the outside world.",sections:["perf","chrono","io"]},
-{id:"build",title:"Build model and standards",intro:"How source becomes a program, and what each standard added.",sections:["build","std"]}
+{id:"build",title:"Building",intro:"How source becomes a program, and how to build it with Visual Studio and CMake.",sections:["build"]},
+{id:"std",title:"C++ standards",intro:"What each standard added, and how to move to a newer one.",sections:["std"]}
 ],
 sections:[
 {id:"containers",short:"Containers",title:"Choosing a container",intro:[

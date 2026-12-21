@@ -5,10 +5,16 @@ topic's page. `patterns/arrays-hashing.js` is the model: copy its depth and tone
 
 ```js
 module.exports = {
+  concept: {                       // the topic explained from zero, shown first
+    text: ["2 to 4 short paragraphs"],
+    fig: { title: "...", frames: [ ... ] }      // see Diagrams below
+  },
   intro: "2 to 3 sentences: what this topic's problems have in common, and what each pattern stores or decides.",
   patterns: [
     {
       name: "Short pattern name",
+      idea: "The pattern in plain words, before any detail: what problem shape it solves and the trick, 3 to 5 sentences.",
+      fig:  { title: "...", frames: [ ... ] },    // one small worked example; leave out only if a picture adds nothing
       code: "Exact title of a `//@ pattern` region in code/<id>.cpp",   // optional; see rule 4
       when: "How to recognise it: the wording and constraints that point to this pattern, with a few example phrasings.",
       why:  "Why it works and why the naive version is slow. State the invariant or the fact that makes it correct.",
@@ -41,3 +47,33 @@ module.exports = {
 7. Length: `when`, `why` and `watch` are 2 to 4 sentences each. Not bullet lists, not one-liners.
 
 Check your file with `node patterns/check.js <topic-id>` (it does not need the full build).
+
+## Explaining first
+
+The reader is meeting the idea for the first time. `concept.text` and each `idea` use everyday words,
+define a term the first time it appears, and use an analogy only when it helps. No invariants, edge cases
+or C++ types there; those belong in `why`, `how` and `watch`. Do not repeat `when` or `why` in `idea`.
+
+## Diagrams
+
+A figure is a title and up to 16 frames that the reader steps or plays through (aim for 3 to 9).
+Each frame has `say` (one or two sentences, what happens in this step) and `rows`, drawn top to bottom.
+Keep the same rows in every frame so the picture doesn't jump. `diagrams.js` draws them and rejects bad input.
+
+States: `hl` (blue, looking at now), `hl2` (amber, second thing), `done` (teal, settled or answer),
+`dim` (ruled out). Each is a list of indices (`[row, col]` pairs for grids).
+
+| type | fields |
+|---|---|
+| `array`, `stack`, `queue` | `v: [..]`, `ptr: {L: 0, R: 4}` (-1 or v.length is allowed), `index: true` to number cells. Stack top and queue back are on the right |
+| `set` | `v: ['2 → index 0', ...]`, for hash maps, sets, counts |
+| `list` | linked list: `v`, `links: ['>', '<', '-']` (length v.length - 1, optional), `ptr` (-1 and v.length draw a null node) |
+| `grid` | `v: [[..], [..]]`, optional `rows` and `cols` header labels |
+| `tree` | binary tree, `v` in level order with `null` for a missing child, at most 5 levels, `ptr` |
+| `graph` | `nodes: [[x, y, label]]` within 600 x 320 (keep x, y at least 25), `edges: [[a, b, weight?]]`, `directed`, `hlEdges`, `dimEdges`, `ptr` |
+| `intervals` | `v: [[start, end, label?]]`, `min`, `max` |
+| `text` | `text: 'sum = 9'` for running values |
+
+Every row also takes `label`. Pattern files are JavaScript: build the frames by actually running the
+algorithm in a small function and pushing a frame at each step, so the pictures can't disagree with the
+algorithm. Use small inputs (about 4 to 9 elements).

@@ -7,5 +7,6 @@ code/neetcode-problems.json
 # Build and test output
 *.dSYM/
 .DS_Store
+examples/*/build/
 # Third-party company-tag data, downloaded when needed (see README)
 code/company-data/

@@ -69,13 +69,18 @@ const block=(r,lead='')=>{const copy=(r.inc?r.inc+'\n\n':'')+r.code;
  return `<div class="blk${plain?' plain':''}"><button type="button" class="copy" data-c="${esc(copy)}">Copy</button>${r.parts.map((p,i)=>`<div class="row">${p.text.length?`<div class="say">${p.text.map(x=>`<p>${md(x)}</p>`).join('')}</div>`:''}${pre(p.code,i)}</div>`).join('')}</div>`};
 const blk=(id,r,pre='')=>`<article class="hit" id="${id}-${++n}"><h3>${pre}${md(r.title)}</h3>${block(r)}</article>`;
 const tips=(id,a,links=[],own=id)=>`<ul class="tips">${a.map(([b,d],i)=>`<li class="hit" id="${id}-${++n}"><h3>${md(b)}</h3><p>${md(d)}</p>${tryLinks(links[i],own)}</li>`).join('')}</ul>`;
-// Tips and patterns tab: detailed pattern cards, each with its code and practice links
-const patCard=(t,p,R)=>{const r=p.code&&R.find(x=>x.kind=='pattern'&&x.title==p.code);if(p.code&&!r)throw Error(t.id+': no pattern region '+p.code);
-  return `<div class="pat hit" id="${t.id}-${++n}"><h3>${md(p.name)}</h3><dl><dt>When to use it</dt><dd><p>${md(p.when)}</p></dd><dt>Why it works</dt><dd><p>${md(p.why)}</p></dd><dt>How it goes</dt><dd><ol>${p.how.map(x=>`<li>${md(x)}</li>`).join('')}</ol></dd><dt>Watch out for</dt><dd><p>${md(p.watch)}</p></dd><dt>Cost</dt><dd><p>${md(p.cost)}</p></dd></dl>${r?blk(t.id,r,'Example in C++: '):''}${tryLinks(p.problems,t.id)}</div>`};
+// Tips and patterns tab: the concept first, then one card per pattern, each explained before its details
+const figure=require('./diagrams.js');
+const patCard=(t,p,R,id)=>{const r=p.code&&R.find(x=>x.kind=='pattern'&&x.title==p.code);if(p.code&&!r)throw Error(t.id+': no pattern region '+p.code);
+  if(!p.idea)throw Error(t.id+': '+p.name+': no idea text');
+  return `<div class="pat hit" id="${id}"><h3>${md(p.name)}</h3><p class="idea">${md(p.idea)}</p>${p.fig?figure(p.fig):''}<dl><dt>When to use it</dt><dd><p>${md(p.when)}</p></dd><dt>How it goes</dt><dd><ol>${p.how.map(x=>`<li>${md(x)}</li>`).join('')}</ol></dd><dt>Why it works</dt><dd><p>${md(p.why)}</p></dd><dt>Watch out for</dt><dd><p>${md(p.watch)}</p></dd><dt>Cost</dt><dd><p>${md(p.cost)}</p></dd></dl>${r?blk(t.id,r,'Example in C++: '):''}${tryLinks(p.problems,t.id)}</div>`};
 const patTab=(t,R)=>{const P=PAT[t.id];
   const used=new Set(P.patterns.map(p=>p.code).filter(Boolean));for(const r of R)if(r.kind=='pattern'&&!used.has(r.title))throw Error(t.id+': pattern region not attached: '+r.title);
   if(P.tips.length!=t.tips.length)throw Error(t.id+': tips and tip links differ in length');
-  return `<h2>When and why to use each pattern</h2><p class="pintro">${md(P.intro)}</p><h3 class="big">Reach for this topic when you see</h3><ul class="sig">${t.signals.map(s=>`<li>${md(s)}</li>`).join('')}</ul>${P.patterns.map(p=>patCard(t,p,R)).join('')}<h3 class="big">Tips</h3>${tips(t.id,t.tips,P.tips)}`};
+  if(!P.concept)throw Error(t.id+': no concept');
+  const ids=P.patterns.map(()=>`${t.id}-${++n}`);
+  return `<div class="concept hit" id="${t.id}-concept"><h2>The idea</h2>${P.concept.text.map(x=>`<p>${md(x)}</p>`).join('')}${figure(P.concept.fig)}</div>
+<h2>The patterns</h2><p class="pintro">${md(P.intro)}</p><ul class="patlist">${P.patterns.map((p,i)=>`<li><a href="#${ids[i]}">${md(p.name)}</a></li>`).join('')}</ul><h3 class="big">Reach for this topic when you see</h3><ul class="sig">${t.signals.map(s=>`<li>${md(s)}</li>`).join('')}</ul>${P.patterns.map((p,i)=>patCard(t,p,R,ids[i])).join('')}<h3 class="big">Tips</h3>${tips(t.id,t.tips,P.tips)}`};
 const table=(h,rows,cls='')=>`<table class="${cls}"><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const link=id=>`<a href="#${id}">${esc(byId[id].name)}</a>`;
 const lc=(s,x)=>`<a href="https://leetcode.com/problems/${s}/">${esc(x)}</a>`;
@@ -143,10 +148,16 @@ const PB=PG.basics,BP=PG.bp,bpR=regions('best-practices');
 const rowsOf=t=>typeof t.rows=='string'?PB[t.rows]:t.rows;
 const sect=(pid,s,R,extra='')=>`<section id="${pid}-${s.id}" class="hit"><h2>${esc(s.title)}</h2>${(s.intro||[]).map(p=>`<p>${mdl(p)}</p>`).join('')}${s.table?table(s.table.head,rowsOf(s.table).map(r=>r.map(md)),['containers','params'].includes(s.id)?'':'lite'):''}${(s.after||[]).map(p=>`<p>${mdl(p)}</p>`).join('')}${(s.see||[]).length?`<p class="also">Covered in the DSA topics: ${s.see.map(link).join(', ')}.</p>`:''}${extra}${R.filter(r=>r.kind==s.id).sort((x,y)=>x.ord-y.ord).map(r=>blk(pid,r)+mt(pid,r.title)).join('')}</section>`;
 const jump=(pid,ss)=>`<nav class="jump" aria-label="On this page">${ss.map(s=>`<a href="#${pid}-${s.id}">${esc(s.short||s.title)}</a>`).join('')}</nav>`;
+// Building a project: text and listings from pages/building.js, with a tab per build system
+const BLD=require('./pages/building.js');PB.sections.push(BLD.section);PB.groups.find(g=>g.id=='build').sections.unshift('building');
+const em=x=>mdl(x).replace(/\*([^*<>]+)\*/g,'<span class="term">$1</span>');
+const listing=c=>`<h4>${esc(c.title)}</h4><div class="blk plain"><button type="button" class="copy" data-c="${esc(c.text)}">Copy</button><div class="row"><pre tabindex="0"><code>${c.cpp?hl(c.text):esc(c.text)}</code></pre></div></div>`;
+const part=p=>(p.h?`<h3>${esc(p.h)}</h3>`:'')+(p.p||[]).map(x=>`<p>${em(x)}</p>`).join('')+(p.steps?`<ol>${p.steps.map(x=>`<li>${em(x)}</li>`).join('')}</ol>`:'')+(p.table?table(p.table.head,p.table.rows.map(r=>r.map(md)),'lite'):'')+(p.code?listing(p.code):'');
+const building=()=>`${figure(BLD.fig)}<div class="subtabs" role="group" aria-label="Build system">${BLD.tabs.map((t,i)=>`<button type="button" data-sub="cpp-basics-building-${t.id}" aria-pressed="${!i}">${esc(t.title)}</button>`).join('')}</div>${BLD.tabs.map((t,i)=>`<div class="subpanel" id="cpp-basics-building-${t.id}"${i?' hidden':''}>${t.parts.map(part).join('')}</div>`).join('')}`;
 const secOf=Object.fromEntries(PB.sections.map(s=>[s.id,s]));
 for(const g of PB.groups)for(const id of g.sections)if(!secOf[id])throw Error('no section '+id);
 for(const sc of PB.sections)if(!PB.groups.some(g=>g.sections.includes(sc.id)))throw Error('section in no group: '+sc.id);
-const gpanel=(g,i)=>`<section class="panel" id="cpp-basics-g-${g.id}"${i?' hidden':''}><p class="pintro">${md(g.intro)}</p>${g.sections.length>1?`<p class="subjump">On this tab: ${g.sections.map(id=>`<a href="#cpp-basics-${id}">${esc(secOf[id].short||secOf[id].title)}</a>`).join('')}</p>`:''}${g.sections.map(id=>sect('cpp-basics',secOf[id],bR)).join('')}${headers('cpp-basics',bR.filter(r=>g.sections.includes(r.kind)),'-'+g.id,'tab')}</section>`;
+const gpanel=(g,i)=>`<section class="panel" id="cpp-basics-g-${g.id}"${i?' hidden':''}><p class="pintro">${md(g.intro)}</p>${g.sections.length>1?`<p class="subjump">On this tab: ${g.sections.map(id=>`<a href="#cpp-basics-${id}">${esc(secOf[id].short||secOf[id].title)}</a>`).join('')}</p>`:''}${g.sections.map(id=>sect('cpp-basics',secOf[id],bR,id=='building'?building():'')).join('')}${headers('cpp-basics',bR.filter(r=>g.sections.includes(r.kind)),'-'+g.id,'tab')}</section>`;
 const basics=`<section class="page" id="cpp-basics" data-name="C++ reference" hidden><header><h1 tabindex="-1">C++ reference</h1><p class="sum">${md(PB.sum)}</p><nav class="ptabs" aria-label="C++ reference sections">${[...PB.groups.map(g=>[`cpp-basics-g-${g.id}`,g.title]),['cpp-basics-g-qa','Tips and questions']].map(([id,t])=>`<a href="#${id}">${esc(t)}</a>`).join('')}</nav></header>
 ${PB.groups.map(gpanel).join('\n')}
 <section class="panel" id="cpp-basics-g-qa" hidden><p class="pintro">Habits that keep interview code correct, and the language questions that come up most often, including the object-oriented ones.</p><section id="cpp-basics-tips"><h2>Tips</h2>${tips('cpp-basics',PB.tips)}</section><section id="cpp-basics-questions"><h2>Language questions</h2>${tips('cpp-basics',PB.qa)}</section></section>
@@ -154,9 +165,12 @@ ${PB.groups.map(gpanel).join('\n')}
 const bpExtra=s=>`<p class="src">In the guide: ${s.links.map(([t,a])=>`<a href="${G}${a}">${esc(t)}</a>`).join(', ')}</p>${s.points.length?`<ul class="tips">${s.points.map(([h,d])=>`<li><h3>${md(h)}</h3><p>${md(d)}</p></li>`).join('')}</ul>`:''}`;
 const exExtra=s=>`${(s.points||[]).length?`<ul class="tips">${s.points.map(([h,d])=>`<li><h3>${md(h)}</h3><p>${md(d)}</p></li>`).join('')}</ul>`:''}${(s.src||[]).length?`<p class="src">Sources: ${s.src.map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join(', ')}</p>`:''}`;
 const note=(h,s)=>h.replace(/<\/section>$/,s.interview?`<div class="note"><h3>In an interview</h3><p>${md(s.interview)}</p></div></section>`:'</section>');
+const TST=require('./pages/testing.js');
+{const i=BP.tabs.findIndex(t=>t.id=='tooling'),tool=BP.tabs[i];tool.title='Tooling';tool.sections=tool.sections.filter(s=>s.id!='tltest');
+  tool.sum='Sanitizers, debuggers, static analysis, continuous integration and code review. Knowing what each tool can’t find is part of the job.';BP.tabs.splice(i,0,TST.testing,TST.gtest)}
 const BPX=BP.tabs.flatMap(t=>t.sections);
 for(const[R,ss]of[[bR,PB.sections],[bpR,[...BP.sections,...BPX]]])for(const r of R)if(!ss.some(s=>s.id==r.kind))throw Error('no section for '+r.kind);
-const bpTab=(t,i)=>`<section class="panel" id="best-practices-t-${t.id}" hidden><p class="pintro">${md(t.sum)}</p>${t.sections.map(s=>note(sect('best-practices',s,bpR,exExtra(s)),s)).join('')}${bpR.some(r=>t.sections.some(s=>s.id==r.kind))?headers('best-practices',bpR.filter(r=>t.sections.some(s=>s.id==r.kind)),'-'+t.id,'tab'):''}</section>`;
+const bpTab=(t,i)=>`<section class="panel" id="best-practices-t-${t.id}" hidden><p class="pintro">${md(t.sum)}</p>${t.sections.map(s=>note(sect('best-practices',s,bpR,exExtra(s)+(s.parts?`<div class="subpanel">${s.parts.map(part).join('')}</div>`:'')),s)).join('')}${bpR.some(r=>t.sections.some(s=>s.id==r.kind))?headers('best-practices',bpR.filter(r=>t.sections.some(s=>s.id==r.kind)),'-'+t.id,'tab'):''}</section>`;
 const bpage=`<section class="page" id="best-practices" data-name="Best practices" hidden><header><h1 tabindex="-1">C++ best practices</h1><p class="sum">${md(BP.sum)}</p><nav class="ptabs" aria-label="Best practices sections"><a href="#best-practices-t-google">Google style</a>${BP.tabs.map(t=>`<a href="#best-practices-t-${t.id}">${esc(t.title)}</a>`).join('')}</nav></header>
 <section class="panel" id="best-practices-t-google"><section><h2>How to use this page</h2>${BP.intro.map(p=>`<p>${mdl(p)}</p>`).join('')}<h3 class="big">This wiki compared with Google style</h3>${table(['','This wiki','Google style'],BP.diff.map(r=>r.map(md)),'lite')}</section>
 ${BP.sections.map(s=>note(sect('best-practices',s,bpR,bpExtra(s)),s)).join('')}

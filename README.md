@@ -7,8 +7,8 @@ with links to practice problems), and a practice list with a done checkbox,
 notes, and labels for the companies that have asked each problem, including
 autonomous-driving and robotics companies. The C++ reference page covers what a senior
 engineer is expected to know, grouped into tabs from types and undefined behavior to templates,
-concurrency, performance and the build. Best practices has tabs for Google style, the C++ Core
-Guidelines, Parasoft and safety standards, commenting, and testing and tooling. The roadmap page is just the tree: a
+concurrency, performance, building (Visual Studio and CMake) and the standards. Best practices has tabs for Google style, the C++ Core
+Guidelines, Parasoft and safety standards, commenting, testing, GoogleTest and tooling. The roadmap page is just the tree: a
 box turns teal when all seven plan problems of its topic are done. The Interview guide page
 holds the 3-week plan, pattern clues, interview steps and notes on autonomous-driving interviews.
 
@@ -27,6 +27,9 @@ your browser (`localStorage`), never in this repository.
 | `pages.js` | Text of the core C++ reference sections (with the tab groups) and best-practices pages. |
 | `methods.js` | Method reference tables. Every row is compiled. |
 | `pages/cpp-*.js`, `code/cpp-*.cpp` | The C++ reference page, one pair per area. Format and rules in `pages/README.md`. |
+| `pages/building.js`, `examples/cmake-project/` | The "Building a C++ project" section (Visual Studio and CMake tabs). The CMake listings are read from the example project, which builds with `cmake --preset debug`. |
+| `pages/testing.js`, `examples/gtest-project/` | The Testing and GoogleTest tabs of Best practices. The listings are read from the example project; check it with `cmake -S . -B build && cmake --build build && ctest --test-dir build`. |
+| `diagrams.js` | Draws the step-through diagrams. Format in `patterns/README.md`. |
 | `headers.js` | Which header declares each `std::` name; snippet include lists are inferred from it. |
 | `code/*.cpp` | Annotated C++ for each topic. `//@` marks a region shown on the page, `//:` an explanation beside the code. |
 | `code/methods-check.cpp` | Run-time checks of the claims in the method tables. |

@@ -97,6 +97,20 @@ tr.isdone .pp a{text-decoration:line-through;text-decoration-thickness:1.5px;opa
 @media(min-width:1250px){.blk:not(.plain) .row{grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:24px}.row pre{order:-1}.lvl{grid-template-columns:110px minmax(0,1fr)}.lvl h3{padding-top:8px}}
 @media(max-width:600px){.incs li{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding-right:8px}pre{font-size:12px}}
 @container(max-width:620px){.map a{left:var(--nx);top:var(--ny);width:29%;font-size:12px;padding:4px 2px}.map .w{display:none}.map .n{display:block}}
+.concept{margin-bottom:34px}.concept>p,.idea{max-width:75ch;font-size:15.5px}.idea{margin:10px 0}.patlist{margin:8px 0 0;padding-left:20px}
+.dia{margin:14px 0 18px;padding:12px 14px;max-width:680px;background:var(--pan);border:1px solid var(--line);border-radius:6px}.dia figcaption{font-weight:700;margin-bottom:10px}
+.frames{display:grid}.frame{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column;gap:10px}.frame.on{visibility:visible}.frame .say{margin:auto 0 0;padding-top:6px;max-width:none;min-height:3.1em}
+.drow{overflow-x:auto}.drow svg{display:block}.dlabel{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:3px}
+.dcells{display:flex;align-items:flex-start;gap:3px;width:max-content}.dc{display:flex;flex-direction:column;align-items:center;min-width:34px}.dc small{font-size:10px;color:var(--soft)}.dc .dptr{font:700 11px var(--mono);color:var(--acc);min-height:16px;white-space:nowrap}
+.dia .box{display:inline-block;min-width:34px;padding:5px 7px;text-align:center;font:13px var(--mono);border:1.5px solid #4a5468;border-radius:4px;background:var(--pan2);white-space:nowrap}
+.dia .box.hl{background:var(--fill);border-color:var(--acc);color:var(--fillink)}.dia .box.hl2{background:#4a3a1c;border-color:var(--med)}.dia .box.done{background:#1c5a50;border-color:#3fb6a2}.dia .box.dim{opacity:.35}.dia .box.ghost{border-color:transparent;background:none}.dia .box.null{border-style:dashed}
+.darrow{padding:6px 1px 0;color:var(--soft);min-width:18px;text-align:center}.dchips{display:flex;flex-wrap:wrap;gap:5px}.dempty{color:var(--soft);font-size:13px;font-style:italic}.dtext{font:13px var(--mono)}
+table.dgrid{width:auto;border-collapse:separate;border-spacing:3px}.dia .dgrid td{display:table-cell;border:1.5px solid #4a5468;padding:4px 7px}.dgrid th{border:0;padding:2px 5px;font-size:11px;color:var(--soft);text-align:center}
+.dia .nd{fill:var(--pan2);stroke:#4a5468;stroke-width:1.5}.dia .nd.hl{fill:var(--fill);stroke:var(--acc)}.dia .nd.hl2{fill:#4a3a1c;stroke:var(--med)}.dia .nd.done{fill:#1c5a50;stroke:#3fb6a2}.dia .nd.dim{fill:var(--pan);stroke:#343c4c;stroke-dasharray:3 3}.dia .nd.dim+text{opacity:.4}
+.dia svg text{fill:var(--ink);font:13px var(--mono);text-anchor:middle;dominant-baseline:central}.dia svg text.w{fill:var(--med);font-size:12px}.dia svg text.ptr{fill:var(--acc);font-size:11px;font-weight:700}
+.dia .ed{stroke:#66728a;stroke-width:1.5}.dia .ed.hl{stroke:var(--acc);stroke-width:3}.dia .ed.dim{opacity:.25}.dia .ahead{fill:#8793ab}.dia .ahead.hl{fill:var(--acc)}.dia .ahead.dim{opacity:.25}
+.dctl{display:flex;gap:6px;align-items:center;margin-top:10px}.dctl button{font:inherit;font-size:13px;color:var(--ink);background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:4px 12px;cursor:pointer;min-width:62px}.dctl button:hover{border-color:var(--acc)}.dstep{font-size:12.5px;color:var(--soft);margin-left:6px}
+.term{font-style:italic}.subtabs{display:flex;gap:6px;margin:8px 0 14px}.subtabs button{font:inherit;font-weight:600;color:var(--soft);background:var(--pan);border:1px solid var(--line);border-radius:4px;padding:7px 16px;cursor:pointer}.subtabs button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--fillink)}.subpanel ol{list-style:decimal;padding-left:22px;max-width:80ch}.subpanel ol li{margin-bottom:6px}.subpanel h3{margin:22px 0 8px}.subpanel h4{margin:28px 0 10px;font:700 13px var(--mono)}
 </style></head><body>
 <header class="top"><a href="#roadmap">C++ wiki</a><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off"></header>
 <div class="wrap"><!--TABS--><main><section id="res" aria-live="polite" hidden><h1>Search results</h1><p class="sum" id="cnt"></p><ul id="list"></ul></section>
@@ -108,6 +122,7 @@ const hits=all('.hit').map(el=>({el,page:el.closest('.page'),title:(el.querySele
 let cur=null;
 const showPanel=(p,pan)=>{const ps=all('.panel',p);if(!ps.length)return;pan=pan||ps[0];
   ps.forEach(x=>x.hidden=x!==pan);all('.ptabs a',p).forEach(a=>a.hash==='#'+pan.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+const showSub=el=>{const g=el.parentNode;all('.subpanel',g).forEach(x=>x.hidden=x!==el);all('[data-sub]',g).forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub===el.id))};
 const show=p=>{pages.forEach(x=>x.hidden=x!==p);res.hidden=true;
   all('a',tabs).forEach(a=>{if(a.hash==='#'+p.id){a.setAttribute('aria-current','page');
    tabs.scrollLeft=a.offsetLeft-tabs.clientWidth/2+a.offsetWidth/2;
@@ -115,11 +130,13 @@ const show=p=>{pages.forEach(x=>x.hidden=x!==p);res.hidden=true;
 const route=first=>{const el=document.getElementById(location.hash.slice(1)),p=el&&el.closest('.page')||pages[0];
   q.value='';show(p);showPanel(p,el&&el.closest('.panel'));
   all('.flash').forEach(x=>x.classList.remove('flash'));
+  const sub=el&&el.closest('.subpanel');if(sub)showSub(sub);
   if(el&&el!==p&&p.contains(el)){if(el.classList.contains('panel')){const t=$('.ptabs',p);(t||p).scrollIntoView()}
    else{if((el.classList.contains('hit')&&el.tagName!='SECTION')||el.matches('tr[data-slug]'))el.classList.add('flash');el.scrollIntoView({block:'center'})}}
   else{scrollTo(0,0);if(first!==true)$('h1',p).focus({preventScroll:true})}};
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}
+ const s=e.target.closest('[data-sub]');if(s)showSub(document.getElementById(s.dataset.sub));
  const b=e.target.closest('.copy');if(b){const t=b.dataset.c;
   navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{getSelection().selectAllChildren($('code',b.parentNode));b.textContent='Selected'}).then(()=>setTimeout(()=>b.textContent='Copy',1500))}});
 q.addEventListener('input',()=>{const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -131,6 +148,19 @@ q.addEventListener('input',()=>{const w=q.value.toLowerCase().trim().split(/\s+/
  list.replaceChildren(...f.map(h=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');a.href='#'+h.el.id;b.textContent=h.page.dataset.name;s.textContent=h.title;a.append(b,s);li.append(a);return li}));scrollTo(0,0)});
 q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';show(cur)}});
 route(true);
+}</script>
+<script>// Step-through diagrams: Back, Play or Pause, Next. Nothing moves until asked.
+{
+const timers=new Map();
+const go=(fig,i)=>{const f=[...fig.querySelectorAll('.frame')],n=f.length;i=(i+n)%n;
+  f.forEach((x,k)=>x.classList.toggle('on',k===i));fig.querySelector('.dstep').textContent=`Step ${i+1} of ${n}`};
+const stop=fig=>{clearInterval(timers.get(fig));timers.delete(fig);fig.querySelector('[data-d=play]').textContent='Play'};
+document.addEventListener('click',e=>{const b=e.target.closest('.dctl button');if(!b)return;
+  const fig=b.closest('.dia'),f=[...fig.querySelectorAll('.frame')],at=f.findIndex(x=>x.classList.contains('on')),d=b.dataset.d;
+  if(d!=='play'){stop(fig);go(fig,at+(d==='next'?1:-1));return}
+  if(timers.has(fig)){stop(fig);return}
+  b.textContent='Pause';go(fig,at+1);
+  timers.set(fig,setInterval(()=>{if(!fig.offsetParent){stop(fig);return}go(fig,[...fig.querySelectorAll('.frame')].findIndex(x=>x.classList.contains('on'))+1)},1800))});
 }</script>
 <script>// Practice progress: one record per problem, {done, note}. Saved privately to the
 // viewer's Claude account when the page runs as an artifact; otherwise in this browser.
